@@ -70,24 +70,61 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// Mobile Navigation Toggle
-const hamburger = document.querySelector('.hamburger');
-const navMenu = document.querySelector('.nav-menu');
-const navLinks = document.querySelectorAll('.nav-link');
+// Terminal-inspired Navigation
+const menuToggle = document.getElementById('menu-toggle');
+const terminalMenu = document.getElementById('terminal-menu');
+const terminalNavLinks = document.querySelectorAll('.terminal-nav-link');
 
-if (hamburger) {
-    hamburger.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-        hamburger.classList.toggle('active');
+// Mobile Menu Toggle
+if (menuToggle) {
+    menuToggle.addEventListener('click', () => {
+        terminalMenu.classList.toggle('active');
+        menuToggle.classList.toggle('active');
     });
 }
 
 // Close mobile menu when clicking on a link
-navLinks.forEach(link => {
+terminalNavLinks.forEach(link => {
     link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        if (hamburger) {
-            hamburger.classList.remove('active');
+        terminalMenu.classList.remove('active');
+        if (menuToggle) {
+            menuToggle.classList.remove('active');
+        }
+        
+        // Set active link
+        terminalNavLinks.forEach(navLink => {
+            navLink.classList.remove('active');
+        });
+        link.classList.add('active');
+    });
+});
+
+// Highlight active section on scroll
+window.addEventListener('scroll', () => {
+    // Navbar scroll effect
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+    
+    // Active section highlighting
+    const sections = document.querySelectorAll('section');
+    let currentSection = '';
+    
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.offsetHeight;
+        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+            currentSection = section.getAttribute('id');
+        }
+    });
+    
+    terminalNavLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSection}`) {
+            link.classList.add('active');
         }
     });
 });

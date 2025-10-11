@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="styles.css">
     <!-- Component styles -->
     <link rel="stylesheet" href="credential-styles.css">
+    <link rel="stylesheet" href="nav-terminal-styles.css">
     <link rel="stylesheet" href="home-terminal-styles.css">
     <link rel="stylesheet" href="about-styles.css">
     <link rel="stylesheet" href="about-terminal-styles.css">
@@ -46,23 +47,26 @@
         </div>
     </div>
 
-    <!-- Navigation -->
+    <!-- Navigation - Terminal-Inspired Redesign -->
     <nav class="navbar">
-        <div class="container">
-            <div class="logo"></div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
+        <div class="container navbar-container">
+            <a href="#" class="terminal-logo">
+                <span class="terminal-logo-prompt">></span>
+                <span class="terminal-logo-text">anushka.dev</span>
+            </a>
+            <ul class="terminal-nav-menu" id="terminal-menu">
+                <li class="terminal-nav-item"><a href="#home" class="terminal-nav-link active">Home</a></li>
+                <li class="terminal-nav-item"><a href="#about" class="terminal-nav-link">About</a></li>
+                <li class="terminal-nav-item"><a href="#skills" class="terminal-nav-link">Skills</a></li>
+                <li class="terminal-nav-item"><a href="#experience" class="terminal-nav-link">Experience</a></li>
+                <li class="terminal-nav-item"><a href="#projects" class="terminal-nav-link">Projects</a></li>
+                <li class="terminal-nav-item"><a href="#contact" class="terminal-nav-link">Contact</a></li>
             </ul>
-            <div class="hamburger">
+            <button class="terminal-menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </nav>
 
