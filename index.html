@@ -14,8 +14,11 @@
     <link rel="stylesheet" href="styles.css">
     <!-- Component styles -->
     <link rel="stylesheet" href="credential-styles.css">
+    <link rel="stylesheet" href="home-terminal-styles.css">
     <link rel="stylesheet" href="about-styles.css">
+    <link rel="stylesheet" href="about-terminal-styles.css">
     <link rel="stylesheet" href="projects-styles.css">
+    <link rel="stylesheet" href="projects-terminal-styles.css">
     <link rel="stylesheet" href="tech-stack-styles.css">
     <link rel="stylesheet" href="skills-terminal-styles.css">
     <link rel="stylesheet" href="experience-terminal-styles.css">
@@ -63,236 +66,306 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section - Terminal-Inspired Redesign -->
     <section id="home" class="hero">
-        <div class="hero-content animate-on-load">
-            <div class="hero-main-content">
-                <div class="hero-profile">
-                    <div class="hero-headshot">
-                        <!-- Professional headshot with fallback -->
-                        <img src="https://ui-avatars.com/api/?name=Anushka+Gupta&size=400&background=151b35&color=00f5ff&font-size=0.5" alt="Anushka Gupta" />
-                    </div>
-                    <div class="hero-status-badge">Available Dec 2025</div>
-                </div>
-                <div class="hero-intro">
-                    <h1 class="hero-title">
-                        <span class="hero-name">Anushka Gupta</span>
-                    </h1>
-                    <p class="hero-tagline">AI Engineer fixing production systems that scale</p>
-                    
-                    <div class="hero-highlight-metric">
-                        <div class="highlight-value">12s → 2s</div>
-                        <div class="highlight-label">Dashboard load time for 60+ healthcare professionals</div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="hero-stats-grid">
-                <div class="stat-card">
-                    <div class="stat-number">Top 20</div>
-                    <div class="stat-context">out of 5,000 competitors<br/>Flipkart Grid 6.0</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">60+</div>
-                    <div class="stat-context">therapists using<br/>my production app</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">15+</div>
-                    <div class="stat-context">production bugs<br/>resolved at Omnipractice.ai</div>
-                </div>
-            </div>
-
-            <div class="hero-cta">
-                <a href="#projects" class="btn btn-primary-hero">
-                    <span>See My Work</span>
-                    <i class="fas fa-arrow-right"></i>
-                </a>
-                <a href="mailto:anushka.gupta22222@gmail.com" class="btn btn-secondary-hero">
-                    <i class="fas fa-envelope"></i>
-                    <span>Get In Touch</span>
-                </a>
-            </div>
-
-            <div class="hero-meta">
-                <span class="meta-item">Software Engineer</span>
-                <span class="meta-divider">•</span>
-                <span class="meta-item">AI/ML</span>
-                <span class="meta-divider">•</span>
-                <span class="meta-item">Graduating June 2025</span>
-            </div>
-
-            <div class="social-links">
-                <a href="https://linkedin.com/in/anushka-gupta22" target="_blank" aria-label="LinkedIn">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="https://github.com/Nush-22" target="_blank" aria-label="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="mailto:anushka.gupta22222@gmail.com" aria-label="Email">
-                    <i class="fas fa-envelope"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section - Completely Redesigned -->
-    <section id="about" class="about-section">
         <div class="container">
-            <div class="about-grid">
-                <!-- Professional Summary Column -->
-                <div class="professional-summary">
-                    <h2 class="about-heading">Full-Stack Engineer with National Recognition</h2>
-                    <p class="about-tagline">I build, debug, and optimize production systems that real users depend on</p>
-                    
-                    <p class="about-description">
-                        Software Engineer specializing in full-stack development and ML-driven solutions. 
-                        National Finalist in major competitions, with experience delivering high-impact 
-                        applications and resolving critical production issues.
-                    </p>
-                    
-                    <div class="impact-metrics">
-                        <div class="impact-metric">
-                            <div class="metric-header">
-                                <div class="metric-icon">
-                                    <i class="fas fa-trophy"></i>
-                                </div>
-                                <div class="metric-label">Competition Rank</div>
-                            </div>
-                            <div class="metric-value">Top 0.08%</div>
-                            <div class="metric-context">American Express Makathon (12 of 15,823)</div>
-                        </div>
-                        
-                        <div class="impact-metric">
-                            <div class="metric-header">
-                                <div class="metric-icon">
-                                    <i class="fas fa-bolt"></i>
-                                </div>
-                                <div class="metric-label">Performance Gain</div>
-                            </div>
-                            <div class="metric-value">40%</div>
-                            <div class="metric-context">Navigation speed improvement at Omnipractice.ai</div>
-                        </div>
-                        
-                        <div class="impact-metric">
-                            <div class="metric-header">
-                                <div class="metric-icon">
-                                    <i class="fas fa-bug"></i>
-                                </div>
-                                <div class="metric-label">Production Bugs</div>
-                            </div>
-                            <div class="metric-value">15+</div>
-                            <div class="metric-context">Critical issues resolved during SDE internship</div>
-                        </div>
-                        
-                        <div class="impact-metric">
-                            <div class="metric-header">
-                                <div class="metric-icon">
-                                    <i class="fas fa-thumbs-up"></i>
-                                </div>
-                                <div class="metric-label">User Satisfaction</div>
-                            </div>
-                            <div class="metric-value">85%</div>
-                            <div class="metric-context">For ML-based travel recommendation engine</div>
-                        </div>
+            <!-- Terminal Window for Hero Section -->
+            <div class="terminal-window-hero">
+                <div class="terminal-header">
+                    <div class="terminal-controls">
+                        <span class="control close"></span>
+                        <span class="control minimize"></span>
+                        <span class="control maximize"></span>
                     </div>
-                    
-                    <div class="about-cta">
-                        <a href="Anushka-Gupta-Resume.pdf" class="btn btn-primary" download>
-                            <i class="fas fa-download"></i> Download Resume
-                        </a>
-                        <a href="#contact" class="btn btn-secondary">
-                            <i class="fas fa-envelope"></i> Contact Me
-                        </a>
-                    </div>
-                    
-                    <div class="contact-info">
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <span>anushka.gupta22222@gmail.com</span>
-                        </div>
-                        <!-- <div class="contact-item">
-                            <i class="fas fa-phone"></i>
-                            <span>+91-7269020858</span>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Noida, India</span>
-                        </div> -->
-                    </div>
+                    <div class="terminal-title">anushka@portfolio ~ welcome.sh</div>
                 </div>
                 
-                <!-- Skills Display Column -->
-                <div class="skills-display">
-                    <div class="skills-content">
-                        <h3 class="skills-title">Technical Expertise</h3>
-                        
-                        <div class="skill-category">
-                            <div class="category-label">
-                                <i class="fas fa-code"></i> Programming Languages
+                <div class="terminal-content-hero">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-command">./start_portfolio.sh</span>
+                    </div>
+                    
+                    <div class="terminal-line">
+                        <span class="terminal-command">Loading developer profile...</span>
+                    </div>
+                    
+                    <!-- Hero Main Content in Terminal Style -->
+                    <div class="terminal-hero-main">
+                        <div class="terminal-profile-section">
+                            <div class="terminal-hero-image">
+                                <!-- Professional headshot with fallback -->
+                                <img src="https://ui-avatars.com/api/?name=Anushka+Gupta&size=400&background=151b35&color=00f5ff&font-size=0.5" alt="Anushka Gupta" />
+                                <div class="terminal-status-badge">Available Dec 2025</div>
                             </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag advanced">Java</span>
-                                <span class="skill-tag advanced">C/C++</span>
-                                <span class="skill-tag">JavaScript</span>
-                                <span class="skill-tag">TypeScript</span>
-                                <span class="skill-tag">Python</span>
-                            </div>
-                        </div>
-                        
-                        <div class="skill-category">
-                            <div class="category-label">
-                                <i class="fas fa-database"></i> Database Technologies
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">MongoDB</span>
-                                <span class="skill-tag">SQL</span>
-                                <span class="skill-tag">PostgreSQL</span>
-                                <span class="skill-tag">Redis</span>
-                            </div>
-                        </div>
-                        
-                        <div class="skill-category">
-                            <div class="category-label">
-                                <i class="fas fa-layer-group"></i> Frameworks
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag advanced">Spring Boot</span>
-                                <span class="skill-tag">Next.js</span>
-                                <span class="skill-tag">Node.js</span>
-                                <span class="skill-tag">React</span>
-                                <span class="skill-tag">Express.js</span>
-                                <span class="skill-tag">Vite</span>
-                            </div>
-                        </div>
-                        
-                        <div class="skill-category">
-                            <div class="category-label">
-                                <i class="fas fa-tools"></i> Tools & Environment
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag advanced">Git</span>
-                                <span class="skill-tag">GitHub</span>
-                                <span class="skill-tag">VS Code</span>
-                                <span class="skill-tag">Linux</span>
-                            </div>
-                        </div>
-                        
-                        <div class="skill-category">
-                            <div class="category-label">
-                                <i class="fas fa-microscope"></i> Specialized Skills
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">GraphQL</span>
-                                <span class="skill-tag">NestJS</span>
-                                <span class="skill-tag">Statistical Modeling</span>
-                                <span class="skill-tag">Cadence Virtuoso</span>
+                            
+                            <div class="terminal-hero-intro">
+                                <h1 class="terminal-hero-name">Anushka Gupta</h1>
+                                <p class="terminal-hero-role">AI Engineer fixing production systems that scale</p>
+                                
+                                <div class="terminal-highlight-metric">
+                                    <div class="terminal-highlight-value">12s → 2s</div>
+                                    <div class="terminal-highlight-label">Dashboard load time for 60+ healthcare professionals</div>
+                                </div>
                             </div>
                         </div>
                     </div>
+                    
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-command">cat achievements.json | jq .impact_metrics</span>
+                    </div>
+                    
+                    <!-- Stats Grid in Terminal Style -->
+                    <div class="terminal-stats-grid">
+                        <div class="terminal-stat-card">
+                            <div class="terminal-stat-number">Top 20</div>
+                            <div class="terminal-stat-context">out of 5,000 competitors<br/>Flipkart Grid 6.0</div>
+                        </div>
+                        <div class="terminal-stat-card">
+                            <div class="terminal-stat-number">60+</div>
+                            <div class="terminal-stat-context">therapists using<br/>my production app</div>
+                        </div>
+                        <div class="terminal-stat-card">
+                            <div class="terminal-stat-number">15+</div>
+                            <div class="terminal-stat-context">production bugs<br/>resolved at Omnipractice.ai</div>
+                        </div>
+                    </div>
+                    
+                    <!-- CTA in Terminal Style -->
+                    <div class="terminal-hero-cta">
+                        <a href="#projects" class="terminal-btn-hero terminal-btn-primary">
+                            <i class="fas fa-code"></i>
+                            <span>See My Work</span>
+                        </a>
+                        <a href="mailto:anushka.gupta22222@gmail.com" class="terminal-btn-hero terminal-btn-secondary">
+                            <i class="fas fa-envelope"></i>
+                            <span>Get In Touch</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Footer Info in Terminal Style -->
+                    <div class="terminal-hero-footer">
+                        <div class="terminal-hero-meta">
+                            <span class="terminal-meta-item">Software Engineer</span>
+                            <span class="terminal-meta-divider">•</span>
+                            <span class="terminal-meta-item">AI/ML</span>
+                            <span class="terminal-meta-divider">•</span>
+                            <span class="terminal-meta-item">Graduating June 2025</span>
+                        </div>
+                        
+                        <div class="terminal-social-links">
+                            <a href="https://linkedin.com/in/anushka-gupta22" target="_blank" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="https://github.com/Nush-22" target="_blank" aria-label="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="mailto:anushka.gupta22222@gmail.com" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-cursor"></span>
+                    </div>
+                    
+                    <div class="terminal-version-info">Portfolio v2.5.0</div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- About Section - Terminal-Inspired Redesign -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title"><span class="terminal-prompt">$</span> About<span class="cursor"></span></h2>
+            <!-- <p class="section-subtitle">cat developer_profile.json | jq</p> -->
+            
+            <!-- Terminal Window for About -->
+            <div class="terminal-window-about">
+                <div class="terminal-header">
+                    <div class="terminal-controls">
+                        <span class="control close"></span>
+                        <span class="control minimize"></span>
+                        <span class="control maximize"></span>
+                    </div>
+                    <div class="terminal-title">anushka@portfolio ~ bio.sh</div>
+                </div>
+                
+                <div class="terminal-content-about">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-command">cat profile_summary.md</span>
+                    </div>
+                    
+                    <!-- Terminal About Grid -->
+                    <div class="terminal-about-grid">
+                        <!-- Professional Summary Column -->
+                        <div class="terminal-professional-summary">
+                            <h2 class="terminal-about-heading">Full-Stack Engineer with National Recognition</h2>
+                            <p class="terminal-about-tagline">I build, debug, and optimize production systems that real users depend on</p>
+                            
+                            <p class="terminal-about-description">
+                                Software Engineer specializing in full-stack development and ML-driven solutions. 
+                                National Finalist in major competitions, with experience delivering high-impact 
+                                applications and resolving critical production issues.
+                            </p>
+                            
+                            <div class="terminal-impact-metrics">
+                                <div class="terminal-impact-metric">
+                                    <div class="terminal-metric-header">
+                                        <div class="terminal-metric-icon">
+                                            <i class="fas fa-trophy"></i>
+                                        </div>
+                                        <div class="terminal-metric-label">Competition Rank</div>
+                                    </div>
+                                    <div class="terminal-metric-value">Top 0.08%</div>
+                                    <div class="terminal-metric-context">American Express Makathon (12 of 15,823)</div>
+                                </div>
+                                
+                                <div class="terminal-impact-metric">
+                                    <div class="terminal-metric-header">
+                                        <div class="terminal-metric-icon">
+                                            <i class="fas fa-bolt"></i>
+                                        </div>
+                                        <div class="terminal-metric-label">Performance Gain</div>
+                                    </div>
+                                    <div class="terminal-metric-value">40%</div>
+                                    <div class="terminal-metric-context">Navigation speed improvement at Omnipractice.ai</div>
+                                </div>
+                                
+                                <div class="terminal-impact-metric">
+                                    <div class="terminal-metric-header">
+                                        <div class="terminal-metric-icon">
+                                            <i class="fas fa-bug"></i>
+                                        </div>
+                                        <div class="terminal-metric-label">Production Bugs</div>
+                                    </div>
+                                    <div class="terminal-metric-value">15+</div>
+                                    <div class="terminal-metric-context">Critical issues resolved during SDE internship</div>
+                                </div>
+                                
+                                <div class="terminal-impact-metric">
+                                    <div class="terminal-metric-header">
+                                        <div class="terminal-metric-icon">
+                                            <i class="fas fa-thumbs-up"></i>
+                                        </div>
+                                        <div class="terminal-metric-label">User Satisfaction</div>
+                                    </div>
+                                    <div class="terminal-metric-value">85%</div>
+                                    <div class="terminal-metric-context">For ML-based travel recommendation engine</div>
+                                </div>
+                            </div>
+                            
+                            <div class="terminal-about-cta">
+                                <a href="Anushka-Gupta-Resume.pdf" class="terminal-btn" download>
+                                    <i class="fas fa-download"></i> Download Resume
+                                </a>
+                                <a href="#contact" class="terminal-btn outline">
+                                    <i class="fas fa-envelope"></i> Contact Me
+                                </a>
+                            </div>
+                            
+                            <div class="terminal-contact-info">
+                                <div class="terminal-contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>anushka.gupta22222@gmail.com</span>
+                                </div>
+                                <!-- <div class="terminal-contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+91-7269020858</span>
+                                </div>
+                                <div class="terminal-contact-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Noida, India</span>
+                                </div> -->
+                            </div>
+                        </div>
+                        
+                        <!-- Skills Display Column -->
+                        <div class="terminal-skills-display">
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">$</span>
+                                <span class="terminal-command">ls -la ./technical_skills/</span>
+                            </div>
+                            
+                            <div class="terminal-skills-content">
+                                <h3 class="terminal-skills-title">Technical Expertise</h3>
+                                
+                                <div class="terminal-skill-category">
+                                    <div class="terminal-category-label">
+                                        <i class="fas fa-code"></i> Programming Languages
+                                    </div>
+                                    <div class="terminal-skill-tags">
+                                        <span class="terminal-skill-tag advanced">Java</span>
+                                        <span class="terminal-skill-tag advanced">C/C++</span>
+                                        <span class="terminal-skill-tag">JavaScript</span>
+                                        <span class="terminal-skill-tag">TypeScript</span>
+                                        <span class="terminal-skill-tag">Python</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="terminal-skill-category">
+                                    <div class="terminal-category-label">
+                                        <i class="fas fa-database"></i> Database Technologies
+                                    </div>
+                                    <div class="terminal-skill-tags">
+                                        <span class="terminal-skill-tag">MongoDB</span>
+                                        <span class="terminal-skill-tag">SQL</span>
+                                        <span class="terminal-skill-tag">PostgreSQL</span>
+                                        <span class="terminal-skill-tag">Redis</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="terminal-skill-category">
+                                    <div class="terminal-category-label">
+                                        <i class="fas fa-layer-group"></i> Frameworks
+                                    </div>
+                                    <div class="terminal-skill-tags">
+                                        <span class="terminal-skill-tag advanced">Spring Boot</span>
+                                        <span class="terminal-skill-tag">Next.js</span>
+                                        <span class="terminal-skill-tag">Node.js</span>
+                                        <span class="terminal-skill-tag">React</span>
+                                        <span class="terminal-skill-tag">Express.js</span>
+                                        <span class="terminal-skill-tag">Vite</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="terminal-skill-category">
+                                    <div class="terminal-category-label">
+                                        <i class="fas fa-tools"></i> Tools & Environment
+                                    </div>
+                                    <div class="terminal-skill-tags">
+                                        <span class="terminal-skill-tag advanced">Git</span>
+                                        <span class="terminal-skill-tag">GitHub</span>
+                                        <span class="terminal-skill-tag">VS Code</span>
+                                        <span class="terminal-skill-tag">Linux</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="terminal-skill-category">
+                                    <div class="terminal-category-label">
+                                        <i class="fas fa-microscope"></i> Specialized Skills
+                                    </div>
+                                    <div class="terminal-skill-tags">
+                                        <span class="terminal-skill-tag">GraphQL</span>
+                                        <span class="terminal-skill-tag">NestJS</span>
+                                        <span class="terminal-skill-tag">Statistical Modeling</span>
+                                        <span class="terminal-skill-tag">Cadence Virtuoso</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-cursor"></span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -301,7 +374,7 @@
     <section id="skills" class="tech-stack-showcase">
         <div class="container">
             <h2 class="section-title"><span class="terminal-prompt">$</span> Skills<span class="cursor"></span></h2>
-            <p class="section-subtitle">Executing expertise.run --with-measurable-impact</p>
+            <!-- <p class="section-subtitle">Executing expertise.run --with-measurable-impact</p> -->
             
             <!-- Terminal Skills Dashboard -->
             <div class="terminal-skills-dashboard">
@@ -710,7 +783,7 @@
     <section id="experience" class="experience">
         <div class="container">
             <h2 class="section-title"><span class="terminal-prompt">$</span> Experience<span class="cursor"></span></h2>
-            <p class="section-subtitle">cat professional_impact.log --stats</p>
+            <!-- <p class="section-subtitle">cat professional_impact.log --stats</p> -->
             
             <!-- Terminal Window for Experience -->
             <div class="terminal-window-experience">
@@ -955,100 +1028,116 @@
         </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Projects Section - Terminal-Inspired Redesign -->
     <section id="projects" class="projects-section">
         <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <p class="section-subtitle">Production systems with real users and measurable impact</p>
+            <h2 class="section-title"><span class="terminal-prompt">$</span> Projects<span class="cursor"></span></h2>
+            <p class="section-subtitle">ls -la --projects --sort-by=impact</p>
             
-            <!-- Featured Project: Care Connect AI -->
-            <div class="project-showcase">
-                <div class="project-header">
-                    <div class="project-title-area">
-                        <div class="featured-tag">
-                            <i class="fas fa-star"></i>
-                            Featured Project
-                        </div>
-                        <h3 class="project-name">Care Connect AI</h3>
-                        <p class="project-tagline">Therapists were spending 3+ hours daily on appointment scheduling, insurance verification, and patient matching.</p>
+            <!-- Terminal Window for Projects -->
+            <div class="terminal-window-projects">
+                <div class="terminal-header">
+                    <div class="terminal-controls">
+                        <span class="control close"></span>
+                        <span class="control minimize"></span>
+                        <span class="control maximize"></span>
                     </div>
-                    
-                    <div class="project-links">
-                        <a href="https://github.com/Nush-22" target="_blank" class="project-link">
-                            <i class="fab fa-github"></i>
-                            View Code
-                        </a>
-                        <a href="#contact" class="project-link">
-                            <i class="fas fa-envelope"></i>
-                            Request Demo
-                        </a>
-                    </div>
+                    <div class="terminal-title">anushka@portfolio ~ projects.sh</div>
                 </div>
                 
-                <div class="project-body">
-                    <div class="project-details">
-                        <div class="problem-statement">
-                            <h4 class="problem-title">
-                                <i class="fas fa-exclamation-circle"></i>
-                                The Problem
-                            </h4>
-                            <p class="problem-text">
-                                Therapists were wasting 3+ hours daily on manual scheduling, insurance verification, and patient matching. This reduced patient care time and created scheduling bottlenecks.
-                            </p>
-                        </div>
-                        
-                        <div class="solution-statement">
-                            <h4 class="solution-title">
-                                <i class="fas fa-lightbulb"></i>
-                                The Solution
-                            </h4>
-                            <p class="solution-text">
-                                Built an AI chatbot that converses with patients in natural language, matches them to therapists based on specific needs and availability, calculates insurance pricing, and auto-schedules via Google Calendar integration.
-                            </p>
-                        </div>
-                        
-                        <div class="impact-section">
-                            <h4 class="impact-title">
-                                <i class="fas fa-chart-line"></i>
-                                Impact Metrics
-                            </h4>
-                            
-                            <div class="impact-grid">
-                                <div class="impact-card">
-                                    <div class="impact-value">60+</div>
-                                    <div class="impact-label">Therapists using daily</div>
-                                </div>
-                                <div class="impact-card highlight">
-                                    <div class="impact-value">100%</div>
-                                    <div class="impact-label">Scheduling automated</div>
-                                </div>
-                                <div class="impact-card">
-                                    <div class="impact-value">2 weeks</div>
-                                    <div class="impact-label">Time to production</div>
-                                </div>
-                            </div>
-                            
-                            <div class="tech-stack-grid">
-                                <span class="tech-badge">React</span>
-                                <span class="tech-badge">TypeScript</span>
-                                <span class="tech-badge">OpenAI API</span>
-                                <span class="tech-badge">Supabase</span>
-                                <span class="tech-badge">Google Calendar</span>
-                            </div>
-                        </div>
+                <div class="terminal-content-projects">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-command">cat featured_project.json --pretty</span>
                     </div>
                     
-                    <div class="project-visual-wrapper">
-                        <div class="code-terminal">
-                            <div class="terminal-header">
-                                <div class="terminal-dots">
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
+                    <!-- Featured Project: Care Connect AI in Terminal Style -->
+                    <div class="terminal-project-showcase">
+                        <div class="terminal-project-header">
+                            <div class="terminal-project-title-area">
+                                <div class="terminal-featured-tag">
+                                    <i class="fas fa-star"></i>
+                                    Featured Project
                                 </div>
-                                <div class="terminal-title">AI Patient Matching</div>
+                                <h3 class="terminal-project-name">Care Connect AI</h3>
+                                <p class="terminal-project-tagline">Therapists were spending 3+ hours daily on appointment scheduling, insurance verification, and patient matching.</p>
                             </div>
-                            <pre class="terminal-code"><code>// AI-powered patient matching algorithm
+                            
+                            <div class="terminal-project-links">
+                                <a href="https://github.com/Nush-22" target="_blank" class="terminal-project-link">
+                                    <i class="fab fa-github"></i>
+                                    View Code
+                                </a>
+                                <a href="#contact" class="terminal-project-link">
+                                    <i class="fas fa-envelope"></i>
+                                    Request Demo
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="terminal-project-body">
+                            <div class="terminal-project-details">
+                                <div class="terminal-problem-statement">
+                                    <h4 class="terminal-problem-title">
+                                        <i class="fas fa-exclamation-circle"></i>
+                                        The Problem
+                                    </h4>
+                                    <p class="terminal-problem-text">
+                                        Therapists were wasting 3+ hours daily on manual scheduling, insurance verification, and patient matching. This reduced patient care time and created scheduling bottlenecks.
+                                    </p>
+                                </div>
+                                
+                                <div class="terminal-solution-statement">
+                                    <h4 class="terminal-solution-title">
+                                        <i class="fas fa-lightbulb"></i>
+                                        The Solution
+                                    </h4>
+                                    <p class="terminal-solution-text">
+                                        Built an AI chatbot that converses with patients in natural language, matches them to therapists based on specific needs and availability, calculates insurance pricing, and auto-schedules via Google Calendar integration.
+                                    </p>
+                                </div>
+                                
+                                <div class="terminal-impact-section">
+                                    <h4 class="terminal-impact-title">
+                                        <i class="fas fa-chart-line"></i>
+                                        Impact Metrics
+                                    </h4>
+                                    
+                                    <div class="terminal-impact-grid">
+                                        <div class="terminal-impact-card">
+                                            <div class="terminal-impact-value">60+</div>
+                                            <div class="terminal-impact-label">Therapists using daily</div>
+                                        </div>
+                                        <div class="terminal-impact-card highlight">
+                                            <div class="terminal-impact-value">100%</div>
+                                            <div class="terminal-impact-label">Scheduling automated</div>
+                                        </div>
+                                        <div class="terminal-impact-card">
+                                            <div class="terminal-impact-value">2 weeks</div>
+                                            <div class="terminal-impact-label">Time to production</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="terminal-tech-stack-grid">
+                                        <span class="terminal-tech-badge">React</span>
+                                        <span class="terminal-tech-badge">TypeScript</span>
+                                        <span class="terminal-tech-badge">OpenAI API</span>
+                                        <span class="terminal-tech-badge">Supabase</span>
+                                        <span class="terminal-tech-badge">Google Calendar</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="terminal-project-visual">
+                                <div class="terminal-code-header">
+                                    <div class="terminal-code-dots">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+                                    <div class="terminal-code-title">AI Patient Matching</div>
+                                </div>
+                                <pre class="terminal-code-content"><code>// AI-powered patient matching algorithm
 const matchPatient = async (patient, therapists) => {
   // Extract patient's therapeutic needs and preferences
   const { needs, preferences, insurance } = patient;
@@ -1067,204 +1156,211 @@ const matchPatient = async (patient, therapists) => {
   // Post-process AI output using custom NLP validation
   return findOptimalTherapist(data.choices[0].text);
 };</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Secondary Projects Grid -->
-            <div class="project-grid">
-                <!-- Travel Planner Project -->
-                <div class="project-card advanced">
-                    <div class="card-badge">
-                        <i class="fas fa-plane"></i>
-                        <span>ML-Powered Travel</span>
-                        <div class="pulse-animation"></div>
-                    </div>
-                    
-                    <div class="card-header">
-                        <h3 class="card-title">Personalized Travel Planner</h3>
-                        <p class="card-subtitle">Cross-platform app delivering AI-personalized itineraries</p>
-                    </div>
-                    
-                    <div class="card-metrics-container">
-                        <div class="primary-metrics">
-                            <div class="metric-item highlight">
-                                <div class="metric-value">85%</div>
-                                <div class="metric-chart">
-                                    <div class="chart-bar" style="width: 85%;"></div>
-                                </div>
-                                <div class="metric-label">User Satisfaction</div>
-                            </div>
-                            <div class="metric-item">
-                                <div class="metric-value">30%</div>
-                                <div class="metric-chart">
-                                    <div class="chart-bar" style="width: 30%;"></div>
-                                </div>
-                                <div class="metric-label">Engagement Increase</div>
-                            </div>
-                        </div>
-                        <div class="secondary-metrics">
-                            <div class="speed-metric">
-                                <div class="speed-label">Load Time</div>
-                                <div class="speed-improvement">
-                                    <span>40% Faster</span>
-                                    <i class="fas fa-bolt"></i>
-                                </div>
-                            </div>
-                            <div class="memory-metric">
-                                <div class="memory-label">Memory Usage</div>
-                                <div class="memory-improvement">
-                                    <span>25% Reduced</span>
-                                    <i class="fas fa-microchip"></i>
-                                </div>
                             </div>
                         </div>
                     </div>
                     
-                    <div class="card-tech">
-                        <span class="tech-chip">Flutter</span>
-                        <span class="tech-chip">Dart</span>
-                        <span class="tech-chip">Node.js</span>
-                        <span class="tech-chip">Pixels API</span>
-                        <span class="tech-chip">Groq API</span>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-command">find . -name "*.project" | sort -r | head -3</span>
                     </div>
                     
-                    <div class="card-links">
-                        <a href="https://github.com/Nush-22" target="_blank" class="card-btn">
-                            <i class="fab fa-github"></i> Source Code
-                        </a>
-                        <a href="#contact" class="card-btn outline">
-                            <i class="fas fa-play"></i> Demo
-                        </a>
-                    </div>
-                </div>
-                
-                <!-- Omnipractice Dashboard Project -->
-                <div class="project-card professional">
-                    <div class="card-badge professional">
-                        <i class="fas fa-briefcase"></i>
-                        <span>SDE Intern</span>
-                        <div class="pulse-animation"></div>
-                    </div>
-                    
-                    <div class="card-header">
-                        <h3 class="card-title">Omnipractice.ai Dashboard</h3>
-                        <p class="card-subtitle">Real-time analytics platform serving 60+ healthcare professionals</p>
-                    </div>
-                    
-                    <div class="card-metrics-container">
-                        <div class="performance-metric">
-                            <div class="performance-header">Critical Production Fix</div>
-                            <div class="loading-time">
-                                <div class="time-comparison">
-                                    <div class="time before">12s</div>
-                                    <div class="time-arrow">
-                                        <svg viewBox="0 0 24 24" width="24" height="24">
-                                            <path fill="currentColor" d="M16.01 11H4v2h12.01v3L20 12l-3.99-4z"></path>
-                                        </svg>
+                    <!-- Secondary Projects Grid in Terminal Style -->
+                    <div class="terminal-project-grid">
+                        <!-- Travel Planner Project -->
+                        <div class="terminal-project-card">
+                            <div class="terminal-card-badge">
+                                <i class="fas fa-plane"></i>
+                                <span>ML-Powered Travel</span>
+                                <div class="pulse-animation"></div>
+                            </div>
+                            
+                            <div class="terminal-card-header">
+                                <h3 class="terminal-card-title">Personalized Travel Planner</h3>
+                                <p class="terminal-card-subtitle">Cross-platform app delivering AI-personalized itineraries</p>
+                            </div>
+                            
+                            <div class="terminal-card-metrics">
+                                <div class="terminal-primary-metrics">
+                                    <div class="terminal-metric-item highlight">
+                                        <div class="terminal-metric-value">85%</div>
+                                        <div class="terminal-metric-chart">
+                                            <div class="terminal-chart-bar" style="width: 85%;"></div>
+                                        </div>
+                                        <div class="terminal-metric-label">User Satisfaction</div>
                                     </div>
-                                    <div class="time after">2s</div>
+                                    <div class="terminal-metric-item">
+                                        <div class="terminal-metric-value">30%</div>
+                                        <div class="terminal-metric-chart">
+                                            <div class="terminal-chart-bar" style="width: 30%;"></div>
+                                        </div>
+                                        <div class="terminal-metric-label">Engagement Increase</div>
+                                    </div>
                                 </div>
-                                <div class="time-label">Dashboard load time</div>
-                                <div class="optimization-detail">6× faster via PostgreSQL indexing</div>
-                            </div>
-                        </div>
-                        <div class="achievement-pills">
-                            <div class="pill">
-                                <i class="fas fa-bug-slash"></i>
-                                <span>15+ bugs fixed</span>
-                            </div>
-                            <div class="pill">
-                                <i class="fas fa-users"></i>
-                                <span>50+ active users</span>
-                            </div>
-                            <div class="pill">
-                                <i class="fas fa-chart-line"></i>
-                                <span>Real-time analytics</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="card-tech">
-                        <span class="tech-chip">TypeScript</span>
-                        <span class="tech-chip">GraphQL</span>
-                        <span class="tech-chip">PostgreSQL</span>
-                        <span class="tech-chip">NestJS</span>
-                    </div>
-                    
-                    <div class="card-links">
-                        <a href="#contact" class="card-btn">
-                            <i class="fas fa-file-alt"></i> Case Study
-                        </a>
-                    </div>
-                </div>
-                
-                <!-- Memcapacitor Project -->
-                <div class="project-card technical">
-                    <div class="card-badge technical">
-                        <i class="fas fa-microchip"></i>
-                        <span>Hardware Engineering</span>
-                        <div class="pulse-animation"></div>
-                    </div>
-                    
-                    <div class="card-header">
-                        <h3 class="card-title">Memcapacitor Emulator</h3>
-                        <p class="card-subtitle">High-precision circuit design with commercial viability</p>
-                    </div>
-                    
-                    <div class="card-metrics-container">
-                        <div class="dual-metric">
-                            <div class="dual-metric-item">
-                                <div class="dual-metric-value">
-                                    <span class="large-value">95%</span>
-                                    <span class="metric-icon"><i class="fas fa-bullseye"></i></span>
+                                <div class="terminal-secondary-metrics">
+                                    <div class="terminal-speed-metric">
+                                        <div class="terminal-speed-label">Load Time</div>
+                                        <div class="terminal-speed-improvement">
+                                            <span>40% Faster</span>
+                                            <i class="fas fa-bolt"></i>
+                                        </div>
+                                    </div>
+                                    <div class="terminal-memory-metric">
+                                        <div class="terminal-memory-label">Memory Usage</div>
+                                        <div class="terminal-memory-improvement">
+                                            <span>25% Reduced</span>
+                                            <i class="fas fa-microchip"></i>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="dual-metric-label">Emulation accuracy</div>
-                                <div class="dual-metric-detail">Using standard components</div>
                             </div>
-                            <div class="dual-metric-divider"></div>
-                            <div class="dual-metric-item highlight">
-                                <div class="dual-metric-value">
-                                    <span class="large-value">30%</span>
-                                    <span class="metric-icon"><i class="fas fa-coins"></i></span>
-                                </div>
-                                <div class="dual-metric-label">Cost reduction</div>
-                                <div class="dual-metric-detail">With maintained performance</div>
+                            
+                            <div class="terminal-card-tech">
+                                <span class="terminal-tech-chip">Flutter</span>
+                                <span class="terminal-tech-chip">Dart</span>
+                                <span class="terminal-tech-chip">Node.js</span>
+                                <span class="terminal-tech-chip">Pixels API</span>
+                                <span class="terminal-tech-chip">Groq API</span>
                             </div>
-                        </div>
-                        <div class="tech-detail">
-                            <div class="tech-detail-item">
-                                <span class="detail-icon"><i class="fas fa-bolt"></i></span>
-                                <span class="detail-text">10% improved circuit performance</span>
-                            </div>
-                            <div class="tech-detail-item">
-                                <span class="detail-icon"><i class="fas fa-industry"></i></span>
-                                <span class="detail-text">Commercial manufacturing ready</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="card-tech specialized">
-                        <span class="tech-chip">Cadence Virtuoso</span>
-                        <span class="tech-chip">Circuit Design</span>
-                        <span class="tech-chip">Electronic Components</span>
-                    </div>
-                    
-                    <div class="card-footer">
-                        <div class="additional-projects">
-                            <div class="additional-header">Also Explore:</div>
-                            <div class="mini-projects">
-                                <a href="#" class="mini-link">
-                                    <span>Algorithmic Trading</span>
-                                    <i class="fas fa-arrow-right"></i>
+                            
+                            <div class="terminal-card-links">
+                                <a href="https://github.com/Nush-22" target="_blank" class="terminal-card-btn">
+                                    <i class="fab fa-github"></i> Source Code
                                 </a>
-                                <a href="#" class="mini-link">
-                                    <span>Open Source Contributions</span>
-                                    <i class="fas fa-arrow-right"></i>
+                                <a href="#contact" class="terminal-card-btn outline">
+                                    <i class="fas fa-play"></i> Demo
                                 </a>
                             </div>
                         </div>
+                        
+                        <!-- Omnipractice Dashboard Project -->
+                        <div class="terminal-project-card">
+                            <div class="terminal-card-badge professional">
+                                <i class="fas fa-briefcase"></i>
+                                <span>SDE Intern</span>
+                                <div class="pulse-animation"></div>
+                            </div>
+                            
+                            <div class="terminal-card-header">
+                                <h3 class="terminal-card-title">Omnipractice.ai Dashboard</h3>
+                                <p class="terminal-card-subtitle">Real-time analytics platform serving 60+ healthcare professionals</p>
+                            </div>
+                            
+                            <div class="terminal-card-metrics">
+                                <div class="terminal-performance-metric">
+                                    <div class="terminal-performance-header">Critical Production Fix</div>
+                                    <div class="terminal-loading-time">
+                                        <div class="terminal-time-comparison">
+                                            <div class="terminal-time before">12s</div>
+                                            <div class="terminal-time-arrow">→</div>
+                                            <div class="terminal-time after">2s</div>
+                                        </div>
+                                        <div class="terminal-time-label">Dashboard load time</div>
+                                        <div class="terminal-optimization-detail">6× faster via PostgreSQL indexing</div>
+                                    </div>
+                                </div>
+                                <div class="terminal-achievement-pills">
+                                    <div class="terminal-pill">
+                                        <i class="fas fa-bug-slash"></i>
+                                        <span>15+ bugs fixed</span>
+                                    </div>
+                                    <div class="terminal-pill">
+                                        <i class="fas fa-users"></i>
+                                        <span>50+ active users</span>
+                                    </div>
+                                    <div class="terminal-pill">
+                                        <i class="fas fa-chart-line"></i>
+                                        <span>Real-time analytics</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="terminal-card-tech">
+                                <span class="terminal-tech-chip">TypeScript</span>
+                                <span class="terminal-tech-chip">GraphQL</span>
+                                <span class="terminal-tech-chip">PostgreSQL</span>
+                                <span class="terminal-tech-chip">NestJS</span>
+                            </div>
+                            
+                            <div class="terminal-card-links">
+                                <a href="#contact" class="terminal-card-btn">
+                                    <i class="fas fa-file-alt"></i> Case Study
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Memcapacitor Project -->
+                        <div class="terminal-project-card">
+                            <div class="terminal-card-badge technical">
+                                <i class="fas fa-microchip"></i>
+                                <span>Hardware Engineering</span>
+                                <div class="pulse-animation"></div>
+                            </div>
+                            
+                            <div class="terminal-card-header">
+                                <h3 class="terminal-card-title">Memcapacitor Emulator</h3>
+                                <p class="terminal-card-subtitle">High-precision circuit design with commercial viability</p>
+                            </div>
+                            
+                            <div class="terminal-card-metrics">
+                                <div class="terminal-dual-metric">
+                                    <div class="terminal-dual-metric-item">
+                                        <div class="terminal-dual-metric-value">
+                                            <span class="large-value">95%</span>
+                                            <span class="metric-icon"><i class="fas fa-bullseye"></i></span>
+                                        </div>
+                                        <div class="terminal-dual-metric-label">Emulation accuracy</div>
+                                        <div class="terminal-dual-metric-detail">Using standard components</div>
+                                    </div>
+                                    <div class="terminal-dual-metric-divider"></div>
+                                    <div class="terminal-dual-metric-item highlight">
+                                        <div class="terminal-dual-metric-value">
+                                            <span class="large-value">30%</span>
+                                            <span class="metric-icon"><i class="fas fa-coins"></i></span>
+                                        </div>
+                                        <div class="terminal-dual-metric-label">Cost reduction</div>
+                                        <div class="terminal-dual-metric-detail">With maintained performance</div>
+                                    </div>
+                                </div>
+                                <div class="terminal-tech-detail">
+                                    <div class="terminal-tech-detail-item">
+                                        <span class="terminal-detail-icon"><i class="fas fa-bolt"></i></span>
+                                        <span class="terminal-detail-text">10% improved circuit performance</span>
+                                    </div>
+                                    <div class="terminal-tech-detail-item">
+                                        <span class="terminal-detail-icon"><i class="fas fa-industry"></i></span>
+                                        <span class="terminal-detail-text">Commercial manufacturing ready</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="terminal-card-tech specialized">
+                                <span class="terminal-tech-chip">Cadence Virtuoso</span>
+                                <span class="terminal-tech-chip">Circuit Design</span>
+                                <span class="terminal-tech-chip">Electronic Components</span>
+                            </div>
+                            
+                            <div class="terminal-card-footer">
+                                <div class="terminal-additional-projects">
+                                    <div class="terminal-additional-header">Also Explore:</div>
+                                    <div class="terminal-mini-projects">
+                                        <a href="#" class="terminal-mini-link">
+                                            <span>Algorithmic Trading</span>
+                                            <i class="fas fa-arrow-right"></i>
+                                        </a>
+                                        <a href="#" class="terminal-mini-link">
+                                            <span>Open Source Contributions</span>
+                                            <i class="fas fa-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-cursor"></span>
                     </div>
                 </div>
             </div>
@@ -1415,7 +1511,7 @@ const matchPatient = async (patient, therapists) => {
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-content">
+            <!-- <div class="footer-content">
                 <div class="footer-brand">
                     <h3>Anushka Gupta</h3>
                     <p>Building intelligent systems that scale</p>
@@ -1443,7 +1539,7 @@ const matchPatient = async (patient, therapists) => {
                         <a href="Anushka-Gupta-Resume.pdf" download>Download Resume</a>
                     </div>
                 </div>
-            </div>
+            </div> -->
             <div class="footer-bottom">
                 <p>&copy; 2025 Anushka Gupta. Built with precision and purpose.</p>
                 <p>Designed for impact • Optimized for recruiters • Powered by <i class="fas fa-heart"></i> for code</p>
