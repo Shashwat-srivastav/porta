@@ -310,4 +310,32 @@ window.addEventListener('load', () => {
     }, 100);
 });
 
+// Terminal Skills Tabs
+document.addEventListener('DOMContentLoaded', () => {
+    const terminalTabs = document.querySelectorAll('.terminal-tab');
+    
+    if (terminalTabs.length > 0) {
+        terminalTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Deactivate all tabs
+                terminalTabs.forEach(t => t.classList.remove('active'));
+                
+                // Activate clicked tab
+                tab.classList.add('active');
+                
+                // Hide all tab content
+                const tabContents = document.querySelectorAll('.terminal-tab-content');
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Show matching content
+                const tabId = tab.getAttribute('data-tab');
+                const activeContent = document.getElementById(`${tabId}-content`);
+                if (activeContent) {
+                    activeContent.classList.add('active');
+                }
+            });
+        });
+    }
+});
+
 console.log('Portfolio loaded successfully!');

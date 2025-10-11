@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="about-styles.css">
     <link rel="stylesheet" href="projects-styles.css">
     <link rel="stylesheet" href="tech-stack-styles.css">
+    <link rel="stylesheet" href="skills-terminal-styles.css">
     <link rel="stylesheet" href="contact-styles.css">
 </head>
 <body>
@@ -299,209 +300,409 @@
         </div>
     </section>
 
-    <!-- Tech Stack Section - Completely Redesigned -->
+    <!-- Tech Stack Section - Terminal-Inspired Redesign -->
     <section id="skills" class="tech-stack-showcase">
         <div class="container">
-            <h2 class="section-title">Tech Ecosystem</h2>
-            <p class="section-subtitle">Production technologies with measurable business impact</p>
+            <h2 class="section-title"><span class="terminal-prompt">$</span> Skills<span class="cursor"></span></h2>
+            <p class="section-subtitle">Executing expertise.run --with-measurable-impact</p>
             
-            <div class="tech-ecosystem">
-                <!-- Core Technologies with Impact Metrics -->
-                <div class="core-technologies">
-                    <div class="core-tech-header">
-                        <h3 class="core-tech-title">Core Production Stack</h3>
-                        <p class="core-tech-subtitle">Technologies I've used to solve real business problems</p>
-                    </div>
-                    
-                    <div class="tech-impact-grid">
-                        <!-- React + TypeScript Card -->
-                        <div class="tech-impact-card">
-                            <div class="tech-card-header">
-                                <div class="tech-card-name">
-                                    <div class="tech-icon">
-                                        <i class="fab fa-react"></i>
-                                    </div>
-                                    <div class="tech-name-wrapper">
-                                        <h3>React + TypeScript</h3>
-                                        <span class="tech-group">Frontend</span>
-                                    </div>
-                                </div>
-                                <span class="tech-level production">Production</span>
-                            </div>
-                            
-                            <div class="tech-impact-metrics">
-                                <div class="impact-stat">83% faster</div>
-                                <div class="impact-label">Dashboard load time reduction (12s → 2s)</div>
-                            </div>
-                            
-                            <div class="tech-use-case">
-                                <div class="use-case-label">Business Application</div>
-                                <p class="use-case-details">Built Care Connect AI platform serving 60+ healthcare providers with real-time scheduling dashboard</p>
-                            </div>
-                        </div>
-                        
-                        <!-- Node.js + NestJS Card -->
-                        <div class="tech-impact-card">
-                            <div class="tech-card-header">
-                                <div class="tech-card-name">
-                                    <div class="tech-icon">
-                                        <i class="fab fa-node-js"></i>
-                                    </div>
-                                    <div class="tech-name-wrapper">
-                                        <h3>Node.js + NestJS</h3>
-                                        <span class="tech-group">Backend</span>
-                                    </div>
-                                </div>
-                                <span class="tech-level production">Production</span>
-                            </div>
-                            
-                            <div class="tech-impact-metrics">
-                                <div class="impact-stat">15+ bugs</div>
-                                <div class="impact-label">Critical production issues resolved</div>
-                            </div>
-                            
-                            <div class="tech-use-case">
-                                <div class="use-case-label">Business Application</div>
-                                <p class="use-case-details">Healthcare scheduling backend with TypeScript/NestJS at Omnipractice.ai internship</p>
-                            </div>
-                        </div>
-                        
-                        <!-- PostgreSQL + Supabase Card -->
-                        <div class="tech-impact-card">
-                            <div class="tech-card-header">
-                                <div class="tech-card-name">
-                                    <div class="tech-icon">
-                                        <i class="fas fa-database"></i>
-                                    </div>
-                                    <div class="tech-name-wrapper">
-                                        <h3>PostgreSQL + Supabase</h3>
-                                        <span class="tech-group">Data Storage</span>
-                                    </div>
-                                </div>
-                                <span class="tech-level advanced">Advanced</span>
-                            </div>
-                            
-                            <div class="tech-impact-metrics">
-                                <div class="impact-stat">10K+ rows</div>
-                                <div class="impact-label">Database optimization with proper indexing</div>
-                            </div>
-                            
-                            <div class="tech-use-case">
-                                <div class="use-case-label">Business Application</div>
-                                <p class="use-case-details">Real-time data sync, GraphQL optimization, fixed missing index causing production outage</p>
-                            </div>
-                        </div>
-                        
-                        <!-- OpenAI + Groq API Card -->
-                        <div class="tech-impact-card">
-                            <div class="tech-card-header">
-                                <div class="tech-card-name">
-                                    <div class="tech-icon">
-                                        <i class="fas fa-robot"></i>
-                                    </div>
-                                    <div class="tech-name-wrapper">
-                                        <h3>OpenAI + Groq API</h3>
-                                        <span class="tech-group">AI Integration</span>
-                                    </div>
-                                </div>
-                                <span class="tech-level production">Production</span>
-                            </div>
-                            
-                            <div class="tech-impact-metrics">
-                                <div class="impact-stat">85%</div>
-                                <div class="impact-label">User satisfaction with AI recommendations</div>
-                            </div>
-                            
-                            <div class="tech-use-case">
-                                <div class="use-case-label">Business Application</div>
-                                <p class="use-case-details">AI chatbot for therapy scheduling and personalized travel planner with high user engagement</p>
-                            </div>
-                        </div>
-                    </div>
+            <!-- Terminal Skills Dashboard -->
+            <div class="terminal-skills-dashboard">
+                <!-- Terminal Tabs -->
+                <div class="terminal-tabs">
+                    <div class="terminal-tab active" data-tab="production">Production Stack</div>
+                    <div class="terminal-tab" data-tab="proficiency">Skill Proficiency</div>
+                    <div class="terminal-tab" data-tab="competitive">Competitive</div>
                 </div>
                 
-                <!-- Supporting Technologies -->
-                <div class="supporting-technologies">
-                    <div class="supporting-tech-header">
-                        <h3 class="supporting-tech-title">Full Technology Spectrum</h3>
+                <!-- Terminal Window Main Content -->
+                <div class="terminal-window-skills">
+                    <div class="terminal-header">
+                        <div class="terminal-controls">
+                            <span class="control close"></span>
+                            <span class="control minimize"></span>
+                            <span class="control maximize"></span>
+                        </div>
+                        <div class="terminal-title">anushka@portfolio ~ skills.sh</div>
                     </div>
                     
-                    <div class="tech-category-grid">
-                        <!-- Languages Category -->
-                        <div class="tech-category">
-                            <h4 class="category-name">
-                                <i class="fas fa-code category-icon"></i>
-                                Programming Languages
-                            </h4>
-                            <div class="tech-tag-cloud">
-                                <span class="tech-tag highlighted">Java (Advanced)</span>
-                                <span class="tech-tag highlighted">C/C++ (Advanced)</span>
-                                <span class="tech-tag highlighted">TypeScript (Production)</span>
-                                <span class="tech-tag">JavaScript</span>
-                                <span class="tech-tag">Python (ML/AI)</span>
+                    <div class="terminal-content-skills">
+                        <!-- Production Stack Tab -->
+                        <div class="terminal-tab-content active" id="production-content">
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">$</span>
+                                <span class="terminal-command">cat production_impact.json</span>
+                            </div>
+                            
+                            <!-- Tech Impact Cards in Terminal Style -->
+                            <div class="terminal-tech-grid">
+                                <!-- React Card -->
+                                <div class="terminal-tech-card">
+                                    <div class="tech-card-header-terminal">
+                                        <div class="tech-icon-wrapper">
+                                            <i class="fab fa-react"></i>
+                                        </div>
+                                        <div class="tech-name-section">
+                                            <div class="tech-name">React + TypeScript</div>
+                                            <div class="tech-category">Frontend</div>
+                                        </div>
+                                        <div class="tech-status production">PROD</div>
+                                    </div>
+                                    
+                                    <div class="tech-metrics-terminal">
+                                        <div class="metric-row">
+                                            <div class="metric-name">Performance:</div>
+                                            <div class="metric-value highlight">83% faster</div>
+                                        </div>
+                                        <div class="metric-details">Dashboard load: 12s → 2s</div>
+                                    </div>
+                                    
+                                    <div class="tech-implementation">
+                                        <div class="implementation-header">Implementation:</div>
+                                        <div class="implementation-detail">
+                                            <span class="detail-bullet">→</span>
+                                            <span>Care Connect AI platform (60+ users)</span>
+                                        </div>
+                                        <div class="implementation-detail">
+                                            <span class="detail-bullet">→</span>
+                                            <span>Real-time scheduling dashboard</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Node.js Card -->
+                                <div class="terminal-tech-card">
+                                    <div class="tech-card-header-terminal">
+                                        <div class="tech-icon-wrapper">
+                                            <i class="fab fa-node-js"></i>
+                                        </div>
+                                        <div class="tech-name-section">
+                                            <div class="tech-name">Node.js + NestJS</div>
+                                            <div class="tech-category">Backend</div>
+                                        </div>
+                                        <div class="tech-status production">PROD</div>
+                                    </div>
+                                    
+                                    <div class="tech-metrics-terminal">
+                                        <div class="metric-row">
+                                            <div class="metric-name">Stability:</div>
+                                            <div class="metric-value highlight">15+ bugs fixed</div>
+                                        </div>
+                                        <div class="metric-details">Critical production issues</div>
+                                    </div>
+                                    
+                                    <div class="tech-implementation">
+                                        <div class="implementation-header">Implementation:</div>
+                                        <div class="implementation-detail">
+                                            <span class="detail-bullet">→</span>
+                                            <span>Healthcare scheduling backend</span>
+                                        </div>
+                                        <div class="implementation-detail">
+                                            <span class="detail-bullet">→</span>
+                                            <span>TypeScript/NestJS at Omnipractice.ai</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- PostgreSQL Card -->
+                                <div class="terminal-tech-card">
+                                    <div class="tech-card-header-terminal">
+                                        <div class="tech-icon-wrapper">
+                                            <i class="fas fa-database"></i>
+                                        </div>
+                                        <div class="tech-name-section">
+                                            <div class="tech-name">PostgreSQL + Supabase</div>
+                                            <div class="tech-category">Data Storage</div>
+                                        </div>
+                                        <div class="tech-status advanced">ADV</div>
+                                    </div>
+                                    
+                                    <div class="tech-metrics-terminal">
+                                        <div class="metric-row">
+                                            <div class="metric-name">Scale:</div>
+                                            <div class="metric-value highlight">10K+ rows</div>
+                                        </div>
+                                        <div class="metric-details">Optimized with proper indexing</div>
+                                    </div>
+                                    
+                                    <div class="tech-implementation">
+                                        <div class="implementation-header">Implementation:</div>
+                                        <div class="implementation-detail">
+                                            <span class="detail-bullet">→</span>
+                                            <span>Real-time data sync, GraphQL optimization</span>
+                                        </div>
+                                        <div class="implementation-detail">
+                                            <span class="detail-bullet">→</span>
+                                            <span>Fixed missing index causing outage</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- OpenAI Card -->
+                                <div class="terminal-tech-card">
+                                    <div class="tech-card-header-terminal">
+                                        <div class="tech-icon-wrapper">
+                                            <i class="fas fa-robot"></i>
+                                        </div>
+                                        <div class="tech-name-section">
+                                            <div class="tech-name">OpenAI + Groq API</div>
+                                            <div class="tech-category">AI Integration</div>
+                                        </div>
+                                        <div class="tech-status production">PROD</div>
+                                    </div>
+                                    
+                                    <div class="tech-metrics-terminal">
+                                        <div class="metric-row">
+                                            <div class="metric-name">Satisfaction:</div>
+                                            <div class="metric-value highlight">85%</div>
+                                        </div>
+                                        <div class="metric-details">User satisfaction with AI recommendations</div>
+                                    </div>
+                                    
+                                    <div class="tech-implementation">
+                                        <div class="implementation-header">Implementation:</div>
+                                        <div class="implementation-detail">
+                                            <span class="detail-bullet">→</span>
+                                            <span>AI chatbot for therapy scheduling</span>
+                                        </div>
+                                        <div class="implementation-detail">
+                                            <span class="detail-bullet">→</span>
+                                            <span>Personalized travel planner</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         
-                        <!-- Frameworks Category -->
-                        <div class="tech-category">
-                            <h4 class="category-name">
-                                <i class="fas fa-layer-group category-icon"></i>
-                                Frameworks
-                            </h4>
-                            <div class="tech-tag-cloud">
-                                <span class="tech-tag highlighted">Spring Boot</span>
-                                <span class="tech-tag highlighted">React</span>
-                                <span class="tech-tag">Next.js</span>
-                                <span class="tech-tag">NestJS</span>
-                                <span class="tech-tag">Express</span>
-                                <span class="tech-tag">Flutter</span>
-                                <span class="tech-tag">Vite</span>
+                        <!-- Skill Proficiency Tab -->
+                        <div class="terminal-tab-content" id="proficiency-content">
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">$</span>
+                                <span class="terminal-command">ls -la --skills --sort=proficiency</span>
+                            </div>
+                            
+                            <!-- Skill Categories in Terminal Table Style -->
+                            <div class="terminal-skills-tables">
+                                <!-- Languages Table -->
+                                <div class="terminal-table">
+                                    <div class="table-header">
+                                        <div class="header-cell"><i class="fas fa-code"></i> LANGUAGES</div>
+                                        <div class="header-cell">PROFICIENCY</div>
+                                        <div class="header-cell">EXPERIENCE</div>
+                                    </div>
+                                    
+                                    <div class="table-row highlight">
+                                        <div class="cell">TypeScript</div>
+                                        <div class="cell">
+                                            <div class="proficiency-bar">
+                                                <div class="proficiency-level" style="width: 90%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="cell">Production</div>
+                                    </div>
+                                    
+                                    <div class="table-row highlight">
+                                        <div class="cell">Java</div>
+                                        <div class="cell">
+                                            <div class="proficiency-bar">
+                                                <div class="proficiency-level" style="width: 85%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="cell">Advanced</div>
+                                    </div>
+                                    
+                                    <div class="table-row highlight">
+                                        <div class="cell">C/C++</div>
+                                        <div class="cell">
+                                            <div class="proficiency-bar">
+                                                <div class="proficiency-level" style="width: 80%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="cell">Advanced</div>
+                                    </div>
+                                    
+                                    <div class="table-row">
+                                        <div class="cell">JavaScript</div>
+                                        <div class="cell">
+                                            <div class="proficiency-bar">
+                                                <div class="proficiency-level" style="width: 85%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="cell">Production</div>
+                                    </div>
+                                    
+                                    <div class="table-row">
+                                        <div class="cell">Python</div>
+                                        <div class="cell">
+                                            <div class="proficiency-bar">
+                                                <div class="proficiency-level" style="width: 75%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="cell">ML/AI</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Frameworks Table -->
+                                <div class="terminal-table">
+                                    <div class="table-header">
+                                        <div class="header-cell"><i class="fas fa-layer-group"></i> FRAMEWORKS</div>
+                                        <div class="header-cell">PROFICIENCY</div>
+                                        <div class="header-cell">USE CASE</div>
+                                    </div>
+                                    
+                                    <div class="table-row highlight">
+                                        <div class="cell">React</div>
+                                        <div class="cell">
+                                            <div class="proficiency-bar">
+                                                <div class="proficiency-level" style="width: 90%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="cell">Care Connect UI</div>
+                                    </div>
+                                    
+                                    <div class="table-row highlight">
+                                        <div class="cell">Spring Boot</div>
+                                        <div class="cell">
+                                            <div class="proficiency-bar">
+                                                <div class="proficiency-level" style="width: 80%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="cell">Enterprise API</div>
+                                    </div>
+                                    
+                                    <div class="table-row">
+                                        <div class="cell">NestJS</div>
+                                        <div class="cell">
+                                            <div class="proficiency-bar">
+                                                <div class="proficiency-level" style="width: 85%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="cell">Healthcare API</div>
+                                    </div>
+                                    
+                                    <div class="table-row">
+                                        <div class="cell">Next.js</div>
+                                        <div class="cell">
+                                            <div class="proficiency-bar">
+                                                <div class="proficiency-level" style="width: 75%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="cell">SSR Apps</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Data Table -->
+                                <div class="terminal-table">
+                                    <div class="table-header">
+                                        <div class="header-cell"><i class="fas fa-database"></i> DATA</div>
+                                        <div class="header-cell">PROFICIENCY</div>
+                                        <div class="header-cell">APPLICATION</div>
+                                    </div>
+                                    
+                                    <div class="table-row highlight">
+                                        <div class="cell">PostgreSQL</div>
+                                        <div class="cell">
+                                            <div class="proficiency-bar">
+                                                <div class="proficiency-level" style="width: 85%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="cell">Production DB</div>
+                                    </div>
+                                    
+                                    <div class="table-row">
+                                        <div class="cell">MongoDB</div>
+                                        <div class="cell">
+                                            <div class="proficiency-bar">
+                                                <div class="proficiency-level" style="width: 70%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="cell">NoSQL Data</div>
+                                    </div>
+                                    
+                                    <div class="table-row">
+                                        <div class="cell">GraphQL</div>
+                                        <div class="cell">
+                                            <div class="proficiency-bar">
+                                                <div class="proficiency-level" style="width: 80%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="cell">API Layer</div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         
-                        <!-- Data & Infrastructure Category -->
-                        <div class="tech-category">
-                            <h4 class="category-name">
-                                <i class="fas fa-database category-icon"></i>
-                                Data & Infrastructure
-                            </h4>
-                            <div class="tech-tag-cloud">
-                                <span class="tech-tag highlighted">PostgreSQL</span>
-                                <span class="tech-tag">MongoDB</span>
-                                <span class="tech-tag">Redis</span>
-                                <span class="tech-tag">Supabase</span>
-                                <span class="tech-tag">GraphQL</span>
+                        <!-- Competitive Tab -->
+                        <div class="terminal-tab-content" id="competitive-content">
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">$</span>
+                                <span class="terminal-command">cat competitive_results.log</span>
+                            </div>
+                            
+                            <div class="competition-log">
+                                <div class="log-entry highlight">
+                                    <div class="timestamp">[2025-03-15]</div>
+                                    <div class="log-content">
+                                        <div class="competition-name">Flipkart Grid 6.0 Robotics</div>
+                                        <div class="result-indicator">
+                                            <span class="rank">TOP 20</span>
+                                            <span class="participants">of 5,000+ competitors</span>
+                                            <span class="percentile">TOP 0.4%</span>
+                                        </div>
+                                        <div class="competition-description">
+                                            National finalist in elite robotics challenge. Built AI-powered automation system under competitive pressure.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="log-entry highlight">
+                                    <div class="timestamp">[2024-11-20]</div>
+                                    <div class="log-content">
+                                        <div class="competition-name">American Express Makathon 2024</div>
+                                        <div class="result-indicator">
+                                            <span class="rank">TOP 12</span>
+                                            <span class="participants">of 15,823 participants</span>
+                                            <span class="percentile">TOP 0.08%</span>
+                                        </div>
+                                        <div class="competition-description">
+                                            Advanced algorithms, data structures, and system design expertise demonstrated under pressure.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="log-entry">
+                                    <div class="timestamp">[2024-09-05]</div>
+                                    <div class="log-content">
+                                        <div class="competition-name">Regular Practice &amp; Performance</div>
+                                        <div class="skill-areas">
+                                            <div class="skill-area">
+                                                <div class="skill-name">Algorithms</div>
+                                                <div class="skill-bar">
+                                                    <div class="skill-level" style="width: 90%"></div>
+                                                </div>
+                                            </div>
+                                            <div class="skill-area">
+                                                <div class="skill-name">Data Structures</div>
+                                                <div class="skill-bar">
+                                                    <div class="skill-level" style="width: 95%"></div>
+                                                </div>
+                                            </div>
+                                            <div class="skill-area">
+                                                <div class="skill-name">System Design</div>
+                                                <div class="skill-bar">
+                                                    <div class="skill-level" style="width: 85%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">$</span>
+                                <span class="terminal-cursor"></span>
                             </div>
                         </div>
-                        
-                        <!-- Tools & Environment Category -->
-                        <div class="tech-category">
-                            <h4 class="category-name">
-                                <i class="fas fa-tools category-icon"></i>
-                                Tools & Environment
-                            </h4>
-                            <div class="tech-tag-cloud">
-                                <span class="tech-tag highlighted">Git</span>
-                                <span class="tech-tag">GitHub</span>
-                                <span class="tech-tag">VS Code</span>
-                                <span class="tech-tag">Linux</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Competitive Programming -->
-                <div class="competitive-programming">
-                    <div class="competitive-icon">
-                        <i class="fas fa-trophy"></i>
-                    </div>
-                    <div class="competitive-content">
-                        <h3 class="competitive-title">Competitive Programming</h3>
-                        <p class="competitive-desc">
-                            Advanced algorithms, data structures, and system design expertise. 
-                            <span class="competitive-highlight">Ranked in the Top 20 of 5,000+ competitors</span> 
-                            in Flipkart Grid 6.0, demonstrating algorithmic problem-solving under pressure.
-                        </p>
                     </div>
                 </div>
             </div>
