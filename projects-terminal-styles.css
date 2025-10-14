@@ -31,7 +31,7 @@
 /* Terminal Window for Projects */
 .terminal-window-projects {
     background: rgba(10, 15, 30, 0.95);
-    border: 1px solid rgba(77, 255, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: 8px;
     overflow: hidden;
     margin-bottom: 3rem;
@@ -44,7 +44,7 @@
     align-items: center;
     background: rgba(20, 25, 45, 0.9);
     padding: 0.75rem 1rem;
-    border-bottom: 1px solid rgba(77, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(183, 148, 246, 0.1);
 }
 
 .terminal-controls {
@@ -98,7 +98,7 @@
 /* Featured Project in Terminal Style */
 .terminal-project-showcase {
     background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(77, 255, 255, 0.15);
+    border: 1px solid rgba(183, 148, 246, 0.15);
     border-radius: 6px;
     padding: 1.5rem;
     margin-bottom: 2rem;
@@ -122,7 +122,7 @@
     justify-content: space-between;
     align-items: flex-start;
     margin-bottom: 1.5rem;
-    border-bottom: 1px dashed rgba(77, 255, 255, 0.1);
+    border-bottom: 1px dashed rgba(183, 148, 246, 0.1);
     padding-bottom: 1rem;
 }
 
@@ -169,7 +169,7 @@
     text-decoration: none;
     color: var(--color-terminal-blue);
     padding: 0.4rem 0.8rem;
-    border: 1px solid rgba(77, 255, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: 4px;
     transition: all 0.2s ease;
     display: flex;
@@ -177,8 +177,8 @@
 }
 
 .terminal-project-link:hover {
-    background: rgba(77, 255, 255, 0.05);
-    border-color: rgba(77, 255, 255, 0.3);
+    background: rgba(183, 148, 246, 0.05);
+    border-color: rgba(183, 148, 246, 0.3);
 }
 
 .terminal-project-link i {
@@ -267,14 +267,14 @@
 
 .terminal-impact-card {
     background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(77, 255, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: 4px;
     padding: 0.8rem;
     text-align: center;
 }
 
 .terminal-impact-card.highlight {
-    border-color: rgba(77, 255, 255, 0.3);
+    border-color: rgba(183, 148, 246, 0.3);
 }
 
 .terminal-impact-value {
@@ -301,7 +301,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.8rem;
     background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(77, 255, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     color: var(--color-terminal-blue);
     padding: 0.3rem 0.6rem;
     border-radius: 4px;
@@ -311,7 +311,7 @@
 .terminal-project-visual {
     height: 100%;
     background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(77, 255, 255, 0.15);
+    border: 1px solid rgba(183, 148, 246, 0.15);
     border-radius: 6px;
     overflow: hidden;
 }
@@ -322,7 +322,7 @@
     align-items: center;
     background: rgba(20, 25, 45, 0.9);
     padding: 0.5rem 1rem;
-    border-bottom: 1px solid rgba(77, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(183, 148, 246, 0.1);
 }
 
 .terminal-code-dots {
@@ -394,7 +394,7 @@
 
 .terminal-project-card {
     background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(77, 255, 255, 0.15);
+    border: 1px solid rgba(183, 148, 246, 0.15);
     border-radius: 6px;
     padding: 1.2rem;
     position: relative;
@@ -406,7 +406,7 @@
     position: absolute;
     top: -10px;
     left: 1.2rem;
-    background: rgba(77, 255, 255, 0.15);
+    background: rgba(183, 148, 246, 0.15);
     color: var(--color-terminal-blue);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
@@ -523,7 +523,7 @@
 
 .terminal-chart-bar {
     height: 100%;
-    background: linear-gradient(90deg, var(--color-terminal-blue) 0%, #4dadff 100%);
+    background: linear-gradient(90deg, var(--color-terminal-blue) 0%, #c5a3f9 100%);
     border-radius: 3px;
 }
 
@@ -600,7 +600,7 @@
 }
 
 .terminal-time.after {
-    background: rgba(77, 255, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     color: var(--color-terminal-blue);
 }
 
@@ -633,7 +633,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(77, 255, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     color: rgba(255, 255, 255, 0.8);
     padding: 0.3rem 0.6rem;
     border-radius: 4px;
@@ -732,7 +732,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(77, 255, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     color: var(--color-terminal-blue);
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
@@ -755,11 +755,11 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.85rem;
     text-decoration: none;
-    background: rgba(77, 255, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     color: var(--color-terminal-blue);
     padding: 0.4rem 0.8rem;
     border-radius: 4px;
-    border: 1px solid rgba(77, 255, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     transition: all 0.2s ease;
     display: flex;
     align-items: center;
@@ -768,8 +768,8 @@
 }
 
 .terminal-card-btn:hover {
-    background: rgba(77, 255, 255, 0.15);
-    border-color: rgba(77, 255, 255, 0.3);
+    background: rgba(183, 148, 246, 0.15);
+    border-color: rgba(183, 148, 246, 0.3);
 }
 
 .terminal-card-btn i {
@@ -778,18 +778,18 @@
 
 .terminal-card-btn.outline {
     background: transparent;
-    border: 1px solid rgba(77, 255, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
 }
 
 .terminal-card-btn.outline:hover {
-    background: rgba(77, 255, 255, 0.05);
+    background: rgba(183, 148, 246, 0.05);
 }
 
 /* Card Footer */
 .terminal-card-footer {
     margin-top: 1.2rem;
     padding-top: 1rem;
-    border-top: 1px dashed rgba(77, 255, 255, 0.1);
+    border-top: 1px dashed rgba(183, 148, 246, 0.1);
 }
 
 .terminal-additional-projects {
@@ -824,7 +824,7 @@
 }
 
 .terminal-mini-link:hover {
-    background: rgba(77, 255, 255, 0.05);
+    background: rgba(183, 148, 246, 0.05);
 }
 
 /* Responsive Adjustments */

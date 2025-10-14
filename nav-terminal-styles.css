@@ -8,7 +8,7 @@
     z-index: 1000;
     background: rgba(10, 15, 30, 0.85);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(77, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(183, 148, 246, 0.1);
     padding: 0.5rem 0;
     transition: all 0.3s ease;
 }
@@ -66,13 +66,13 @@
 .terminal-nav-link:hover,
 .terminal-nav-link:focus {
     color: var(--color-terminal-blue);
-    background: rgba(77, 255, 255, 0.05);
+    background: rgba(183, 148, 246, 0.05);
 }
 
 .terminal-nav-link.active {
     color: var(--color-terminal-blue);
-    background: rgba(77, 255, 255, 0.08);
-    border: 1px solid rgba(77, 255, 255, 0.15);
+    background: rgba(183, 148, 246, 0.08);
+    border: 1px solid rgba(183, 148, 246, 0.15);
 }
 
 /* Command prefix for each navigation item */
@@ -115,7 +115,7 @@
     width: 25px;
     height: 2px;
     margin: 5px 0;
-    background-color: rgba(77, 255, 255, 0.7);
+    background-color: rgba(183, 148, 246, 0.7);
     transition: all 0.3s ease;
 }
 
@@ -142,7 +142,7 @@
         opacity: 0;
         visibility: hidden;
         transition: all 0.3s ease;
-        border-bottom: 1px solid rgba(77, 255, 255, 0.1);
+        border-bottom: 1px solid rgba(183, 148, 246, 0.1);
     }
     
     .terminal-nav-menu.active {

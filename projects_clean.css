@@ -5,7 +5,7 @@
 /* Featured Project */
 .project-featured-clean {
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-xl);
     padding: var(--space-3xl);
     margin-bottom: var(--space-3xl);
@@ -18,7 +18,7 @@
     align-items: center;
     gap: var(--space-sm);
     padding: var(--space-sm) var(--space-lg);
-    background: rgba(0, 245, 255, 0.15);
+    background: rgba(183, 148, 246, 0.15);
     border: 1px solid var(--color-primary);
     border-radius: var(--radius-full);
     color: var(--color-primary);
@@ -54,7 +54,7 @@
     gap: var(--space-lg);
     margin-bottom: var(--space-xl);
     padding: var(--space-xl);
-    background: rgba(0, 245, 255, 0.05);
+    background: rgba(183, 148, 246, 0.05);
     border-radius: var(--radius-lg);
 }
 
@@ -128,7 +128,7 @@
 .screenshot-large {
     border-radius: var(--radius-lg);
     overflow: hidden;
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     transition: all var(--transition-base);
 }
 
@@ -154,7 +154,7 @@
 .project-card-clean {
     padding: var(--space-xl);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
     display: flex;
@@ -162,9 +162,9 @@
 }
 
 .project-card-clean:hover {
-    border-color: rgba(0, 245, 255, 0.3);
+    border-color: rgba(183, 148, 246, 0.3);
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 245, 255, 0.15);
+    box-shadow: 0 8px 24px rgba(183, 148, 246, 0.15);
 }
 
 .project-card-header {
@@ -180,7 +180,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-md);
     color: var(--color-primary);
     font-size: var(--font-size-xl);
@@ -188,8 +188,8 @@
 
 .project-badge-clean {
     padding: 4px var(--space-md);
-    background: rgba(0, 245, 255, 0.1);
-    border: 1px solid rgba(0, 245, 255, 0.3);
+    background: rgba(183, 148, 246, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.3);
     border-radius: var(--radius-full);
     color: var(--color-primary);
     font-size: var(--font-size-xs);
@@ -223,7 +223,7 @@
     gap: var(--space-lg);
     margin-bottom: var(--space-lg);
     padding: var(--space-md);
-    background: rgba(0, 245, 255, 0.05);
+    background: rgba(183, 148, 246, 0.05);
     border-radius: var(--radius-md);
 }
 
@@ -282,8 +282,8 @@
     align-items: center;
     gap: var(--space-xs);
     padding: var(--space-sm) var(--space-md);
-    background: rgba(0, 245, 255, 0.1);
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    background: rgba(183, 148, 246, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-sm);
     color: var(--color-primary);
     text-decoration: none;
@@ -293,7 +293,7 @@
 }
 
 .project-link-clean:hover {
-    background: rgba(0, 245, 255, 0.2);
+    background: rgba(183, 148, 246, 0.2);
     border-color: var(--color-primary);
     transform: translateY(-2px);
 }
@@ -304,8 +304,8 @@
     align-items: center;
     gap: var(--space-xl);
     padding: var(--space-2xl);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(139, 92, 246, 0.05));
-    border: 2px solid rgba(0, 245, 255, 0.2);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05), rgba(139, 92, 246, 0.05));
+    border: 2px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
@@ -321,7 +321,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-md);
     color: var(--color-primary);
     font-size: var(--font-size-3xl);

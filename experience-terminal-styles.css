@@ -31,7 +31,7 @@
 /* Terminal Window for Experience Section */
 .terminal-window-experience {
     background: rgba(10, 15, 30, 0.95);
-    border: 1px solid rgba(77, 255, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: 8px;
     overflow: hidden;
     margin-bottom: 3rem;
@@ -44,7 +44,7 @@
     align-items: center;
     background: rgba(20, 25, 45, 0.9);
     padding: 0.75rem 1rem;
-    border-bottom: 1px solid rgba(77, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(183, 148, 246, 0.1);
 }
 
 .terminal-controls {
@@ -92,7 +92,7 @@
 /* Hero Experience Card in Terminal Style */
 .terminal-experience-hero {
     background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(77, 255, 255, 0.15);
+    border: 1px solid rgba(183, 148, 246, 0.15);
     border-radius: 6px;
     padding: 1.5rem;
     margin-bottom: 2rem;
@@ -115,7 +115,7 @@
     justify-content: space-between;
     align-items: flex-start;
     margin-bottom: 1.5rem;
-    border-bottom: 1px dashed rgba(77, 255, 255, 0.1);
+    border-bottom: 1px dashed rgba(183, 148, 246, 0.1);
     padding-bottom: 1rem;
 }
 
@@ -141,7 +141,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.85rem;
     font-weight: 600;
-    background: rgba(77, 255, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     color: var(--color-terminal-blue);
     padding: 0.4rem 0.8rem;
     border-radius: 4px;
@@ -191,7 +191,7 @@
     font-weight: 700;
     color: var(--color-terminal-blue);
     padding: 0.3rem 0.6rem;
-    background: rgba(77, 255, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: 4px;
 }
 
@@ -276,7 +276,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.8rem;
     background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(77, 255, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     color: var(--color-terminal-blue);
     padding: 0.3rem 0.6rem;
     border-radius: 4px;
@@ -311,7 +311,7 @@
 
 .terminal-competition-card {
     background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(77, 255, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: 6px;
     padding: 1.2rem;
     position: relative;
@@ -320,7 +320,7 @@
 }
 
 .terminal-competition-card.featured {
-    border-color: rgba(77, 255, 255, 0.3);
+    border-color: rgba(183, 148, 246, 0.3);
     background: rgba(0, 0, 0, 0.25);
 }
 
@@ -339,7 +339,7 @@
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--color-terminal-blue);
-    background: rgba(77, 255, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     padding: 0.3rem 0.6rem;
     border-radius: 4px;
     align-self: flex-start;
@@ -387,7 +387,7 @@
 /* Terminal More Achievements */
 .terminal-more-achievements {
     background: rgba(0, 0, 0, 0.15);
-    border: 1px solid rgba(77, 255, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: 6px;
     padding: 0;
     margin-bottom: 2rem;
@@ -407,7 +407,7 @@
 }
 
 .terminal-show-more-btn:hover {
-    background: rgba(77, 255, 255, 0.03);
+    background: rgba(183, 148, 246, 0.03);
 }
 
 .terminal-show-more-btn i {
@@ -453,7 +453,7 @@
 
 .terminal-credential-card {
     background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(77, 255, 255, 0.15);
+    border: 1px solid rgba(183, 148, 246, 0.15);
     border-radius: 6px;
     padding: 1.5rem;
     position: relative;
@@ -471,7 +471,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(77, 255, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: 50%;
     color: var(--color-terminal-blue);
     font-size: 1.2rem;
@@ -506,7 +506,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.85rem;
     font-weight: 600;
-    background: rgba(77, 255, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     color: var(--color-terminal-blue);
     padding: 0.3rem 0.6rem;
     border-radius: 4px;

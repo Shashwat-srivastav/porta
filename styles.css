@@ -7,12 +7,12 @@
    CSS CUSTOM PROPERTIES
    ========================================== */
 :root {
-    /* Primary Color Palette - Strategic Cyan Usage */
-    --color-primary: #00f5ff;
-    --color-primary-dark: #00c8d4;
-    --color-primary-light: #5ffbff;
-    --color-accent: #ff9d00; /* Warm accent for stats */
-    --color-accent-light: #ffb93d;
+    /* Primary Color Palette - Elegant Lavender Theme */
+    --color-primary: #b794f6;
+    --color-primary-dark: #9370db;
+    --color-primary-light: #d4bbfc;
+    --color-accent: #e0b0ff; /* Soft lavender accent for stats */
+    --color-accent-light: #f3d9ff;
     
     /* Dark Theme Foundation */
     --color-bg-primary: #0a0e27;
@@ -33,9 +33,9 @@
     --color-error: #ef4444;
     
     /* Terminal Theme Colors */
-    --color-terminal-blue: #4DFFFF;
-    --color-terminal-purple: #FF4DED;
-    --color-terminal-orange: #FFB673;
+    --color-terminal-blue: #b794f6;
+    --color-terminal-purple: #d4bbfc;
+    --color-terminal-orange: #e0b0ff;
     --color-success-green: #9FFFB3;
     --color-error-red: #FF6B6B;
     
@@ -92,7 +92,7 @@
     --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
     --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
     --shadow-xl: 0 16px 64px rgba(0, 0, 0, 0.6);
-    --glow-subtle: 0 0 8px rgba(0, 245, 255, 0.2); /* Only for primary CTA */
+    --glow-subtle: 0 0 8px rgba(183, 148, 246, 0.3); /* Lavender glow for primary CTA */
     
     /* Transitions */
     --transition-fast: 150ms ease-in-out;
@@ -420,7 +420,7 @@ code, pre {
     right: -10%;
     width: 800px;
     height: 800px;
-    background: radial-gradient(circle, rgba(0, 245, 255, 0.05) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(183, 148, 246, 0.05) 0%, transparent 70%);
     border-radius: 50%;
     animation: float 20s ease-in-out infinite;
     pointer-events: none;
@@ -572,7 +572,7 @@ code, pre {
 .stat-massive {
     padding: var(--space-xl);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.15);
+    border: 1px solid rgba(183, 148, 246, 0.15);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
@@ -639,7 +639,7 @@ code, pre {
     align-items: center;
     justify-content: center;
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-md);
     color: var(--color-primary);
     font-size: var(--font-size-xl);
@@ -649,7 +649,7 @@ code, pre {
 .social-links a:hover {
     border-color: var(--color-primary);
     transform: translateY(-2px); /* Subtle, not glow */
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
 }
 
 /* Project Preview Card in Hero */
@@ -660,7 +660,7 @@ code, pre {
 
 .project-preview-card {
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-xl);
     overflow: hidden;
     box-shadow: var(--shadow-xl);
@@ -674,7 +674,7 @@ code, pre {
 
 .preview-header {
     padding: var(--space-xl);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(139, 92, 246, 0.05));
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05), rgba(183, 148, 246, 0.05));
 }
 
 .preview-badge {
@@ -727,7 +727,7 @@ code, pre {
     align-items: center;
     gap: var(--space-xs);
     padding: var(--space-xs) var(--space-sm);
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-sm);
     font-size: var(--font-size-sm);
 }
@@ -799,7 +799,7 @@ code, pre {
 
 .btn-secondary:hover,
 .btn-secondary-hero:hover {
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     transform: translateY(-2px);
     /* NO GLOW */
 }
@@ -856,7 +856,7 @@ code, pre {
 
 .story-card {
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-xl);
     overflow: hidden;
     box-shadow: var(--shadow-lg);
@@ -867,8 +867,8 @@ code, pre {
     justify-content: space-between;
     align-items: center;
     padding: var(--space-lg);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(139, 92, 246, 0.05));
-    border-bottom: 1px solid rgba(0, 245, 255, 0.1);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05), rgba(183, 148, 246, 0.05));
+    border-bottom: 1px solid rgba(183, 148, 246, 0.1);
 }
 
 .story-badge {
@@ -905,8 +905,8 @@ code, pre {
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: var(--space-lg);
     padding: var(--space-xl);
-    background: rgba(0, 245, 255, 0.03);
-    border-top: 1px solid rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.03);
+    border-top: 1px solid rgba(183, 148, 246, 0.1);
 }
 
 .story-metric {
@@ -941,7 +941,7 @@ code, pre {
 .highlight-card {
     padding: var(--space-xl);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
@@ -958,7 +958,7 @@ code, pre {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-md);
     font-size: var(--font-size-4xl);
     margin-bottom: var(--space-md);
@@ -991,8 +991,8 @@ code, pre {
 
 .about-current {
     padding: var(--space-xl);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(139, 92, 246, 0.05));
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05), rgba(183, 148, 246, 0.05));
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-lg);
     text-align: center;
 }
@@ -1019,7 +1019,7 @@ code, pre {
 .journey-card {
     padding: var(--space-xl);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
@@ -1036,7 +1036,7 @@ code, pre {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-md);
     color: var(--color-primary);
     font-size: var(--font-size-3xl);
@@ -1078,8 +1078,8 @@ code, pre {
 
 .philosophy-card {
     padding: var(--space-lg);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(139, 92, 246, 0.05));
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05), rgba(183, 148, 246, 0.05));
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-lg);
 }
 
@@ -1128,8 +1128,8 @@ code, pre {
 
 /* Production Highlight Banner */
 .production-highlight {
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(139, 92, 246, 0.1));
-    border: 2px solid rgba(0, 245, 255, 0.3);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.1), rgba(139, 92, 246, 0.1));
+    border: 2px solid rgba(183, 148, 246, 0.3);
     border-radius: var(--radius-lg);
     padding: var(--space-2xl);
     margin-bottom: var(--space-3xl);
@@ -1144,7 +1144,7 @@ code, pre {
     left: 0;
     right: 0;
     bottom: 0;
-    background: radial-gradient(circle at top right, rgba(0, 245, 255, 0.1), transparent 50%);
+    background: radial-gradient(circle at top right, rgba(183, 148, 246, 0.1), transparent 50%);
     pointer-events: none;
 }
 
@@ -1153,7 +1153,7 @@ code, pre {
     align-items: center;
     gap: var(--space-sm);
     padding: var(--space-sm) var(--space-lg);
-    background: rgba(0, 245, 255, 0.2);
+    background: rgba(183, 148, 246, 0.2);
     border: 1px solid var(--color-primary);
     border-radius: var(--radius-full);
     color: var(--color-primary);
@@ -1176,7 +1176,7 @@ code, pre {
     gap: var(--space-md);
     padding: var(--space-lg);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-md);
     transition: all var(--transition-base);
 }
@@ -1194,7 +1194,7 @@ code, pre {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-md);
     flex-shrink: 0;
 }
@@ -1221,23 +1221,23 @@ code, pre {
 .tech-category {
     padding: var(--space-xl);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
 
 .tech-category:hover {
-    border-color: rgba(0, 245, 255, 0.3);
-    box-shadow: 0 8px 24px rgba(0, 245, 255, 0.1);
+    border-color: rgba(183, 148, 246, 0.3);
+    box-shadow: 0 8px 24px rgba(183, 148, 246, 0.1);
 }
 
 .tech-category.highlight {
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(139, 92, 246, 0.05));
-    border-color: rgba(0, 245, 255, 0.2);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05), rgba(139, 92, 246, 0.05));
+    border-color: rgba(183, 148, 246, 0.2);
 }
 
 .tech-category.accent {
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(0, 245, 255, 0.05));
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(183, 148, 246, 0.05));
     border-color: rgba(139, 92, 246, 0.2);
 }
 
@@ -1247,7 +1247,7 @@ code, pre {
     gap: var(--space-md);
     margin-bottom: var(--space-lg);
     padding-bottom: var(--space-md);
-    border-bottom: 1px solid rgba(0, 245, 255, 0.1);
+    border-bottom: 1px solid rgba(183, 148, 246, 0.1);
 }
 
 .category-icon {
@@ -1256,7 +1256,7 @@ code, pre {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-md);
     color: var(--color-primary);
     font-size: var(--font-size-lg);
@@ -1281,13 +1281,13 @@ code, pre {
     align-items: center;
     gap: var(--space-sm);
     padding: var(--space-sm);
-    background: rgba(0, 245, 255, 0.05);
+    background: rgba(183, 148, 246, 0.05);
     border-radius: var(--radius-sm);
     transition: all var(--transition-fast);
 }
 
 .tech-item:hover {
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     transform: translateX(4px);
 }
 
@@ -1305,7 +1305,7 @@ code, pre {
 }
 
 .tech-dot.proficient {
-    background: rgba(0, 245, 255, 0.6);
+    background: rgba(183, 148, 246, 0.6);
 }
 
 .tech-label {
@@ -1317,7 +1317,7 @@ code, pre {
 .tech-level {
     margin-left: auto;
     padding: 2px var(--space-sm);
-    background: rgba(0, 245, 255, 0.15);
+    background: rgba(183, 148, 246, 0.15);
     border-radius: var(--radius-sm);
     color: var(--color-primary);
     font-size: var(--font-size-xs);
@@ -1339,8 +1339,8 @@ code, pre {
 
 .tech-tag {
     padding: var(--space-sm) var(--space-md);
-    background: rgba(0, 245, 255, 0.1);
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    background: rgba(183, 148, 246, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-sm);
     color: var(--color-text-primary);
     font-size: var(--font-size-sm);
@@ -1349,7 +1349,7 @@ code, pre {
 }
 
 .tech-tag:hover {
-    background: rgba(0, 245, 255, 0.2);
+    background: rgba(183, 148, 246, 0.2);
     border-color: var(--color-primary);
     transform: translateY(-2px);
 }
@@ -1366,9 +1366,9 @@ code, pre {
     align-items: flex-start;
     gap: var(--space-md);
     padding: var(--space-md);
-    background: rgba(0, 245, 255, 0.05);
+    background: rgba(183, 148, 246, 0.05);
     border-radius: var(--radius-md);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     transition: all var(--transition-base);
 }
 
@@ -1384,7 +1384,7 @@ code, pre {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-md);
     flex-shrink: 0;
 }
@@ -1497,7 +1497,7 @@ code, pre {
 .timeline-content {
     padding: var(--space-xl);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
@@ -1518,7 +1518,7 @@ code, pre {
 .timeline-date {
     display: inline-flex;
     padding: var(--space-xs) var(--space-sm);
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-sm);
     color: var(--color-primary);
     font-size: var(--font-size-sm);
@@ -1549,8 +1549,8 @@ code, pre {
 
 .achievement-card {
     padding: var(--space-lg);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(255, 0, 110, 0.05));
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05), rgba(255, 0, 110, 0.05));
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-md);
     transition: all var(--transition-base);
 }
@@ -1630,7 +1630,7 @@ code, pre {
     padding: var(--space-2xl);
     margin-bottom: var(--space-2xl);
     border: 2px solid var(--color-primary);
-    box-shadow: 0 8px 32px rgba(0, 245, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(183, 148, 246, 0.15);
     position: relative;
     overflow: hidden;
 }
@@ -1642,7 +1642,7 @@ code, pre {
     right: 0;
     width: 300px;
     height: 300px;
-    background: radial-gradient(circle, rgba(0, 245, 255, 0.05) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(183, 148, 246, 0.05) 0%, transparent 70%);
     pointer-events: none;
 }
 
@@ -1842,7 +1842,7 @@ code, pre {
     background: var(--color-bg-card);
     border-radius: var(--radius-lg);
     padding: var(--space-lg);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     transition: all var(--transition-base);
     position: relative;
 }
@@ -1850,12 +1850,12 @@ code, pre {
 .competition-card:hover {
     transform: translateY(-4px);
     border-color: var(--color-primary);
-    box-shadow: 0 8px 24px rgba(0, 245, 255, 0.1);
+    box-shadow: 0 8px 24px rgba(183, 148, 246, 0.1);
 }
 
 .competition-card.featured {
     border: 2px solid var(--color-primary);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05) 0%, var(--color-bg-card) 100%);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05) 0%, var(--color-bg-card) 100%);
 }
 
 .competition-rank {
@@ -1975,13 +1975,13 @@ code, pre {
     padding: var(--space-lg);
     background: linear-gradient(to bottom, var(--color-bg-card), var(--color-bg-tertiary));
     border-radius: var(--radius-lg);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     transition: all var(--transition-base);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .footer-card:hover {
-    border-color: rgba(0, 245, 255, 0.3);
+    border-color: rgba(183, 148, 246, 0.3);
     transform: translateY(-2px);
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
 }
@@ -1997,7 +1997,7 @@ code, pre {
     color: var(--color-primary);
     font-size: var(--font-size-2xl);
     flex-shrink: 0;
-    box-shadow: inset 0 0 0 1px rgba(0, 245, 255, 0.2);
+    box-shadow: inset 0 0 0 1px rgba(183, 148, 246, 0.2);
 }
 
 .footer-content {
@@ -2031,7 +2031,7 @@ code, pre {
     font-size: var(--font-size-sm);
     color: var(--color-primary);
     font-weight: var(--font-weight-semibold);
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     padding: 4px 1px;
     border-radius: var(--radius-sm);
 }
@@ -2078,9 +2078,9 @@ code, pre {
     gap: var(--space-xs);
     margin-bottom: var(--space-sm);
     padding: var(--space-xs) var(--space-sm);
-    background: rgba(0, 245, 255, 0.03);
+    background: rgba(183, 148, 246, 0.03);
     border-radius: var(--radius-md);
-    border: 1px solid rgba(0, 245, 255, 0.08);
+    border: 1px solid rgba(183, 148, 246, 0.08);
 }
 
 .leadership-stat, .education-stat {
@@ -2177,7 +2177,7 @@ code, pre {
 .project-featured {
     padding: var(--space-3xl);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-xl);
     margin-bottom: var(--space-3xl);
     transition: all var(--transition-base);
@@ -2203,7 +2203,7 @@ code, pre {
     position: relative;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
 }
 
 .screenshot-main img,
@@ -2222,7 +2222,7 @@ code, pre {
 .screenshot-caption {
     padding: var(--space-sm);
     background: rgba(10, 14, 39, 0.95);
-    border-top: 1px solid rgba(0, 245, 255, 0.1);
+    border-top: 1px solid rgba(183, 148, 246, 0.1);
     font-size: var(--font-size-sm);
     color: var(--color-text-muted);
     text-align: center;
@@ -2232,7 +2232,7 @@ code, pre {
     position: relative;
     border-radius: var(--radius-md);
     overflow: hidden;
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
 }
 
 .project-hero-visual {
@@ -2272,7 +2272,7 @@ code, pre {
     gap: var(--space-lg);
     margin-bottom: var(--space-xl);
     padding: var(--space-xl);
-    background: rgba(0, 245, 255, 0.05);
+    background: rgba(183, 148, 246, 0.05);
     border-radius: var(--radius-lg);
 }
 
@@ -2330,7 +2330,7 @@ code, pre {
 .project-card {
     padding: var(--space-xl);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
@@ -2345,7 +2345,7 @@ code, pre {
     margin-bottom: var(--space-lg);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
 }
 
 .project-visual img {
@@ -2367,7 +2367,7 @@ code, pre {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-md);
     color: var(--color-primary);
     font-size: var(--font-size-2xl);
@@ -2392,8 +2392,8 @@ code, pre {
 .github-cta {
     text-align: center;
     padding: var(--space-2xl);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(139, 92, 246, 0.05));
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05), rgba(139, 92, 246, 0.05));
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-lg);
 }
 
@@ -2407,8 +2407,8 @@ code, pre {
 
 /* Featured Project */
 .project-featured-clean {
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.03), rgba(139, 92, 246, 0.02));
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.03), rgba(139, 92, 246, 0.02));
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-xl);
     padding: var(--space-3xl);
     margin-bottom: var(--space-3xl);
@@ -2431,7 +2431,7 @@ code, pre {
     align-items: center;
     gap: var(--space-sm);
     padding: var(--space-sm) var(--space-lg);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(0, 245, 255, 0.1));
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.2), rgba(183, 148, 246, 0.1));
     border: 1px solid var(--color-primary);
     border-radius: var(--radius-full);
     color: var(--color-primary);
@@ -2440,7 +2440,7 @@ code, pre {
     text-transform: uppercase;
     letter-spacing: var(--letter-spacing-wide);
     margin-bottom: var(--space-xl);
-    box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+    box-shadow: 0 0 20px rgba(183, 148, 246, 0.2);
 }
 
 .featured-badge-clean i {
@@ -2486,8 +2486,8 @@ code, pre {
     align-items: center;
     justify-content: center;
     padding: var(--space-lg) var(--space-xl);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(0, 245, 255, 0.02));
-    border: 1px solid rgba(0, 245, 255, 0.15);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05), rgba(183, 148, 246, 0.02));
+    border: 1px solid rgba(183, 148, 246, 0.15);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
     position: relative;
@@ -2509,8 +2509,8 @@ code, pre {
 
 .impact-stat:hover {
     transform: translateY(-4px);
-    border-color: rgba(0, 245, 255, 0.3);
-    box-shadow: 0 8px 24px rgba(0, 245, 255, 0.2);
+    border-color: rgba(183, 148, 246, 0.3);
+    box-shadow: 0 8px 24px rgba(183, 148, 246, 0.2);
 }
 
 .impact-stat:hover::before {
@@ -2523,7 +2523,7 @@ code, pre {
     color: var(--color-primary);
     line-height: 1;
     margin-bottom: var(--space-sm);
-    text-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+    text-shadow: 0 0 20px rgba(183, 148, 246, 0.3);
     white-space: nowrap;
 }
 
@@ -2541,7 +2541,7 @@ code, pre {
     line-height: 1.8;
     margin-bottom: var(--space-xl);
     padding: var(--space-lg);
-    background: rgba(0, 245, 255, 0.02);
+    background: rgba(183, 148, 246, 0.02);
     border-left: 3px solid var(--color-primary);
     border-radius: var(--radius-sm);
 }
@@ -2596,7 +2596,7 @@ code, pre {
 .screenshot-large {
     border-radius: var(--radius-xl);
     overflow: hidden;
-    border: 2px solid rgba(0, 245, 255, 0.2);
+    border: 2px solid rgba(183, 148, 246, 0.2);
     transition: all var(--transition-base);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
@@ -2604,7 +2604,7 @@ code, pre {
 .screenshot-large:hover {
     transform: scale(1.03);
     border-color: var(--color-primary);
-    box-shadow: 0 12px 48px rgba(0, 245, 255, 0.3);
+    box-shadow: 0 12px 48px rgba(183, 148, 246, 0.3);
 }
 
 .screenshot-large img {
@@ -2624,7 +2624,7 @@ code, pre {
 .project-card-clean {
     padding: var(--space-xl);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
     display: flex;
@@ -2632,9 +2632,9 @@ code, pre {
 }
 
 .project-card-clean:hover {
-    border-color: rgba(0, 245, 255, 0.3);
+    border-color: rgba(183, 148, 246, 0.3);
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 245, 255, 0.15);
+    box-shadow: 0 8px 24px rgba(183, 148, 246, 0.15);
 }
 
 .project-card-header {
@@ -2650,7 +2650,7 @@ code, pre {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-md);
     color: var(--color-primary);
     font-size: var(--font-size-xl);
@@ -2658,8 +2658,8 @@ code, pre {
 
 .project-badge-clean {
     padding: 4px var(--space-md);
-    background: rgba(0, 245, 255, 0.1);
-    border: 1px solid rgba(0, 245, 255, 0.3);
+    background: rgba(183, 148, 246, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.3);
     border-radius: var(--radius-full);
     color: var(--color-primary);
     font-size: var(--font-size-xs);
@@ -2693,7 +2693,7 @@ code, pre {
     gap: var(--space-lg);
     margin-bottom: var(--space-lg);
     padding: var(--space-md);
-    background: rgba(0, 245, 255, 0.05);
+    background: rgba(183, 148, 246, 0.05);
     border-radius: var(--radius-md);
 }
 
@@ -2752,8 +2752,8 @@ code, pre {
     align-items: center;
     gap: var(--space-xs);
     padding: var(--space-sm) var(--space-md);
-    background: rgba(0, 245, 255, 0.1);
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    background: rgba(183, 148, 246, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-sm);
     color: var(--color-primary);
     text-decoration: none;
@@ -2763,7 +2763,7 @@ code, pre {
 }
 
 .project-link-clean:hover {
-    background: rgba(0, 245, 255, 0.2);
+    background: rgba(183, 148, 246, 0.2);
     border-color: var(--color-primary);
     transform: translateY(-2px);
 }
@@ -2774,8 +2774,8 @@ code, pre {
     align-items: center;
     gap: var(--space-xl);
     padding: var(--space-2xl);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(139, 92, 246, 0.05));
-    border: 2px solid rgba(0, 245, 255, 0.2);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05), rgba(139, 92, 246, 0.05));
+    border: 2px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
@@ -2791,7 +2791,7 @@ code, pre {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-md);
     color: var(--color-primary);
     font-size: var(--font-size-3xl);
@@ -2848,7 +2848,7 @@ code, pre {
     gap: var(--space-md);
     padding: var(--space-lg);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
@@ -2891,7 +2891,7 @@ code, pre {
     gap: var(--space-lg);
     padding: var(--space-xl);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-lg);
     margin-bottom: var(--space-md);
     transition: all var(--transition-base);
@@ -2912,7 +2912,7 @@ code, pre {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-md);
     font-size: var(--font-size-3xl);
     color: var(--color-primary);
@@ -2957,8 +2957,8 @@ code, pre {
     align-items: center;
     gap: var(--space-md);
     padding: var(--space-lg);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(139, 92, 246, 0.05));
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05), rgba(139, 92, 246, 0.05));
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-lg);
     margin-bottom: var(--space-3xl);
 }
@@ -2982,8 +2982,8 @@ code, pre {
 .case-studies {
     margin: var(--space-4xl) 0;
     padding: var(--space-3xl);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.03), rgba(139, 92, 246, 0.03));
-    border: 1px solid rgba(0, 245, 255, 0.15);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.03), rgba(139, 92, 246, 0.03));
+    border: 1px solid rgba(183, 148, 246, 0.15);
     border-radius: var(--radius-xl);
 }
 
@@ -3009,7 +3009,7 @@ code, pre {
 .case-study-card {
     padding: var(--space-xl);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
     display: flex;
@@ -3028,7 +3028,7 @@ code, pre {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-md);
     font-size: var(--font-size-3xl);
     color: var(--color-primary);
@@ -3076,7 +3076,7 @@ code, pre {
     color: var(--color-text-muted);
     font-size: var(--font-size-sm);
     padding: var(--space-lg);
-    background: rgba(0, 245, 255, 0.05);
+    background: rgba(183, 148, 246, 0.05);
     border-radius: var(--radius-md);
 }
 
@@ -3133,7 +3133,7 @@ code, pre {
     gap: var(--space-md);
     padding: var(--space-lg);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
@@ -3149,7 +3149,7 @@ code, pre {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-md);
     color: var(--color-primary);
     font-size: var(--font-size-xl);
@@ -3179,7 +3179,7 @@ code, pre {
     gap: var(--space-xs);
     padding: var(--space-lg);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
     text-align: center;
@@ -3224,7 +3224,7 @@ code, pre {
 .form-group textarea {
     padding: var(--space-md);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-md);
     color: var(--color-text-primary);
     font-family: inherit;
@@ -3259,8 +3259,8 @@ code, pre {
     grid-column: 1 / -1;
     text-align: center;
     padding: var(--space-xl);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(255, 0, 110, 0.05));
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05), rgba(255, 0, 110, 0.05));
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-lg);
     margin-top: var(--space-xl);
 }
@@ -3275,7 +3275,7 @@ code, pre {
 .footer {
     padding: var(--space-3xl) 0 var(--space-xl);
     background: var(--color-bg-primary);
-    border-top: 1px solid rgba(0, 245, 255, 0.1);
+    border-top: 1px solid rgba(183, 148, 246, 0.1);
 }
 
 .footer-content {
@@ -3794,7 +3794,7 @@ code, pre {
 /* About Section - Story Card Clean */
 .story-card-clean {
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-xl);
     overflow: hidden;
     margin-bottom: var(--space-2xl);
@@ -3802,9 +3802,9 @@ code, pre {
 
 .story-impact-hero {
     padding: var(--space-2xl);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(255, 157, 0, 0.05));
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05), rgba(255, 157, 0, 0.05));
     text-align: center;
-    border-bottom: 1px solid rgba(0, 245, 255, 0.1);
+    border-bottom: 1px solid rgba(183, 148, 246, 0.1);
 }
 
 .impact-number {
@@ -3847,7 +3847,7 @@ code, pre {
 .proof-card {
     padding: var(--space-xl);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
@@ -3890,8 +3890,8 @@ code, pre {
 .about-status {
     text-align: center;
     padding: var(--space-2xl);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(255, 157, 0, 0.05));
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05), rgba(255, 157, 0, 0.05));
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-lg);
 }
 
@@ -3917,7 +3917,7 @@ code, pre {
 .stack-item-proof {
     padding: var(--space-xl);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
@@ -3941,7 +3941,7 @@ code, pre {
 
 .tech-level-badge {
     padding: 4px var(--space-sm);
-    background: rgba(0, 245, 255, 0.15);
+    background: rgba(183, 148, 246, 0.15);
     border-radius: var(--radius-sm);
     color: var(--color-primary);
     font-size: var(--font-size-xs);
@@ -3966,7 +3966,7 @@ code, pre {
 .tech-category-clean {
     padding: var(--space-lg);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-lg);
 }
 
@@ -3993,7 +3993,7 @@ code, pre {
     justify-content: space-between;
     align-items: center;
     padding: var(--space-sm);
-    background: rgba(0, 245, 255, 0.05);
+    background: rgba(183, 148, 246, 0.05);
     border-radius: var(--radius-sm);
 }
 
@@ -4015,8 +4015,8 @@ code, pre {
 
 .tech-tags-clean span {
     padding: var(--space-sm) var(--space-md);
-    background: rgba(0, 245, 255, 0.1);
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    background: rgba(183, 148, 246, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-sm);
     color: var(--color-text-primary);
     font-size: var(--font-size-sm);
@@ -4042,7 +4042,7 @@ code, pre {
     align-items: center;
     justify-content: center;
     background: var(--color-bg-tertiary);
-    border: 2px dashed rgba(0, 245, 255, 0.2);
+    border: 2px dashed rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-lg);
     min-height: 400px;
     padding: var(--space-2xl);
@@ -4075,7 +4075,7 @@ code, pre {
     text-align: center;
     margin-bottom: var(--space-3xl);
     padding: var(--space-xl);
-    background: linear-gradient(135deg, rgba(255, 157, 0, 0.1), rgba(0, 245, 255, 0.1));
+    background: linear-gradient(135deg, rgba(255, 157, 0, 0.1), rgba(183, 148, 246, 0.1));
     border: 2px solid var(--color-accent);
     border-radius: var(--radius-lg);
 }
@@ -4130,7 +4130,7 @@ code, pre {
 .contact-icon-large {
     width: 80px;
     height: 80px;
-    background: rgba(0, 245, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-md);
     display: flex;
     align-items: center;
@@ -4167,7 +4167,7 @@ code, pre {
     gap: var(--space-md);
     padding: var(--space-lg);
     background: var(--color-bg-card);
-    border: 1px solid rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-md);
     transition: all var(--transition-base);
     text-decoration: none;
@@ -4220,8 +4220,8 @@ code, pre {
 .final-cta {
     text-align: center;
     padding: var(--space-3xl);
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(255, 157, 0, 0.05));
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.05), rgba(255, 157, 0, 0.05));
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: var(--radius-xl);
 }
 
@@ -4291,7 +4291,7 @@ code, pre {
     justify-content: center;
     position: relative;
     overflow: hidden;
-    border: 1px solid rgba(0, 245, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
 }
 
 .code-preview::before {
@@ -4301,7 +4301,7 @@ code, pre {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.03) 0%, rgba(10, 14, 39, 0) 100%);
+    background: linear-gradient(135deg, rgba(183, 148, 246, 0.03) 0%, rgba(10, 14, 39, 0) 100%);
     pointer-events: none;
 }
 
@@ -4359,7 +4359,7 @@ code, pre {
     z-index: 9999;
     transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
     background-image: 
-        radial-gradient(circle at 25% 25%, rgba(0, 245, 255, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 25% 25%, rgba(183, 148, 246, 0.03) 0%, transparent 50%),
         radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.03) 0%, transparent 50%);
 }
 
@@ -4387,7 +4387,7 @@ code, pre {
     background: rgba(0, 0, 0, 0.5);
     border: 1px solid var(--color-primary);
     border-radius: var(--radius-md);
-    box-shadow: 0 0 30px rgba(0, 245, 255, 0.1);
+    box-shadow: 0 0 30px rgba(183, 148, 246, 0.1);
     font-family: 'JetBrains Mono', monospace;
     position: relative;
 }
@@ -4429,7 +4429,7 @@ code, pre {
 .loader-progress {
     width: 100%;
     height: 4px;
-    background-color: rgba(0, 245, 255, 0.1);
+    background-color: rgba(183, 148, 246, 0.1);
     border-radius: var(--radius-full);
     overflow: hidden;
     margin: var(--space-md) 0;

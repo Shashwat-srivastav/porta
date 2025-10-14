@@ -52,9 +52,9 @@
     color: rgba(255, 255, 255, 0.7);
     cursor: pointer;
     transition: all 0.2s ease;
-    border-top: 1px solid rgba(77, 255, 255, 0.1);
-    border-left: 1px solid rgba(77, 255, 255, 0.1);
-    border-right: 1px solid rgba(77, 255, 255, 0.1);
+    border-top: 1px solid rgba(183, 148, 246, 0.1);
+    border-left: 1px solid rgba(183, 148, 246, 0.1);
+    border-right: 1px solid rgba(183, 148, 246, 0.1);
 }
 
 .terminal-tab:hover {
@@ -65,13 +65,13 @@
 .terminal-tab.active {
     background: rgba(10, 15, 30, 0.95);
     color: var(--color-terminal-blue);
-    border-top: 1px solid rgba(77, 255, 255, 0.3);
+    border-top: 1px solid rgba(183, 148, 246, 0.3);
 }
 
 /* Terminal Window */
 .terminal-window-skills {
     background: rgba(10, 15, 30, 0.95);
-    border: 1px solid rgba(77, 255, 255, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
     border-radius: 8px;
     overflow: hidden;
     margin-bottom: 3rem;
@@ -84,7 +84,7 @@
     align-items: center;
     background: rgba(20, 25, 45, 0.9);
     padding: 0.75rem 1rem;
-    border-bottom: 1px solid rgba(77, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(183, 148, 246, 0.1);
 }
 
 .terminal-controls {
@@ -166,7 +166,7 @@
 
 .terminal-tech-card {
     background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(77, 255, 255, 0.15);
+    border: 1px solid rgba(183, 148, 246, 0.15);
     border-radius: 6px;
     padding: 1.2rem;
     transition: all 0.2s ease;
@@ -175,7 +175,7 @@
 }
 
 .terminal-tech-card:hover {
-    border-color: rgba(77, 255, 255, 0.3);
+    border-color: rgba(183, 148, 246, 0.3);
     transform: translateY(-3px);
 }
 
@@ -202,7 +202,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(77, 255, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: 50%;
 }
 
@@ -237,7 +237,7 @@
 }
 
 .tech-status.production {
-    background: rgba(77, 255, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     color: var(--color-terminal-blue);
 }
 
@@ -316,7 +316,7 @@
 
 .terminal-table {
     width: 100%;
-    border: 1px solid rgba(77, 255, 255, 0.1);
+    border: 1px solid rgba(183, 148, 246, 0.1);
     border-radius: 4px;
     overflow: hidden;
     font-family: 'JetBrains Mono', monospace;
@@ -326,7 +326,7 @@
     display: grid;
     grid-template-columns: 1.5fr 2fr 1.5fr;
     background: rgba(0, 0, 0, 0.3);
-    border-bottom: 1px solid rgba(77, 255, 255, 0.2);
+    border-bottom: 1px solid rgba(183, 148, 246, 0.2);
 }
 
 .header-cell {
@@ -343,7 +343,7 @@
 .table-row {
     display: grid;
     grid-template-columns: 1.5fr 2fr 1.5fr;
-    border-bottom: 1px solid rgba(77, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(183, 148, 246, 0.05);
     transition: background 0.2s ease;
 }
 
@@ -352,11 +352,11 @@
 }
 
 .table-row:hover {
-    background: rgba(77, 255, 255, 0.03);
+    background: rgba(183, 148, 246, 0.03);
 }
 
 .table-row.highlight {
-    background: rgba(77, 255, 255, 0.05);
+    background: rgba(183, 148, 246, 0.05);
 }
 
 .cell {
@@ -412,7 +412,7 @@
     padding: 0.8rem;
     background: rgba(0, 0, 0, 0.2);
     border-radius: 6px;
-    border-left: 3px solid rgba(77, 255, 255, 0.3);
+    border-left: 3px solid rgba(183, 148, 246, 0.3);
 }
 
 .log-entry.highlight {
@@ -462,7 +462,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     padding: 0.2rem 0.5rem;
-    background: rgba(77, 255, 255, 0.1);
+    background: rgba(183, 148, 246, 0.1);
     border-radius: 3px;
     color: var(--color-terminal-blue);
 }
