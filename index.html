@@ -7,8 +7,24 @@
 <meta name="description" content="Priya Singh — software engineer specialising in Java test automation and full-stack development." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Anton&family=Archivo+Black&family=Bodoni+Moda:wght@800&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<!-- perf: Inter 500/600 were never used; the three collage display faces only draw the ransom title + sticker labels, so they are fetched as text= subsets -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bodoni+Moda:wght@800&display=swap&text=%20%27%2B.0234ABCDEGHILOPRSTVacdefhiloprt" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css" />
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<!-- perf: flatten the module waterfall (three.module -> three.core, composer -> Pass/MaskPass/CopyShader ...) -->
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/environments/RoomEnvironment.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/EffectComposer.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/RenderPass.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/ShaderPass.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/OutputPass.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/Pass.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/MaskPass.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/CopyShader.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/OutputShader.js" />
 <style>
 :root{
   --ink:#0d1533; --paper:#fbf4ee; --gold:#e3b04b; --blush:#f2c9cf; --sky:#2a6ef0;
@@ -315,12 +331,9 @@ footer{font-family:var(--mono);font-size:10.5px;opacity:.75;margin-top:36px}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
-
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
@@ -342,7 +355,7 @@ const USER_ASSETS = {
 
 const ASSETS3 = {"plate_sky":"assets/v3/ASSETS3-plate_sky.webp","plate_orchard":"assets/v3/ASSETS3-plate_orchard.webp","plate_dusk":"assets/v3/ASSETS3-plate_dusk.webp","plateDims":{"plate_sky":[1461,632],"plate_orchard":[1442,631],"plate_dusk":[1429,630]},"pclouds":[["assets/v3/ASSETS3-pclouds-0-0.webp",2.356020942408377],["assets/v3/ASSETS3-pclouds-1-0.webp",1.919831223628692],["assets/v3/ASSETS3-pclouds-2-0.webp",2.356020942408377],["assets/v3/ASSETS3-pclouds-3-0.webp",1.919831223628692]],"halfR_img":"assets/v3/ASSETS3-halfR_img.webp","halfL_img":"assets/v3/ASSETS3-halfL_img.webp","halfR":{"contour":[[0.0632,1.1],[0.0302,1.0918],[-0.0027,1.0863],[-0.0357,1.0725],[-0.0604,1.0478],[-0.0934,1.0258],[-0.1263,1.0066],[-0.1593,0.9846],[-0.1923,0.9599],[-0.2225,0.927],[-0.2499,0.8968],[-0.2747,0.8638],[-0.2939,0.8308],[-0.3159,0.7979],[-0.3351,0.7649],[-0.3516,0.732],[-0.3708,0.699],[-0.39,0.666],[-0.4092,0.6331],[-0.4312,0.6001],[-0.4559,0.5672],[-0.4806,0.5342],[-0.5054,0.5012],[-0.5328,0.4683],[-0.5603,0.4353],[-0.5905,0.4024],[-0.618,0.3722],[-0.6482,0.3419],[-0.6784,0.309],[-0.7086,0.276],[-0.7388,0.2431],[-0.7635,0.2101],[-0.7855,0.1799],[-0.8075,0.1469],[-0.8295,0.114],[-0.8487,0.081],[-0.8652,0.0481],[-0.8816,0.0151],[-0.8926,-0.0179],[-0.9036,-0.0508],[-0.9146,-0.0838],[-0.9311,-0.1167],[-0.9421,-0.1497],[-0.9393,-0.1826],[-0.9448,-0.2156],[-0.9503,-0.2486],[-0.9503,-0.2815],[-0.9531,-0.3145],[-0.9531,-0.3474],[-0.9503,-0.3804],[-0.9476,-0.4134],[-0.9421,-0.4463],[-0.9338,-0.4793],[-0.9256,-0.5122],[-0.9146,-0.5452],[-0.9036,-0.5782],[-0.8899,-0.6111],[-0.8762,-0.6441],[-0.8597,-0.677],[-0.8404,-0.71],[-0.8185,-0.7429],[-0.7965,-0.7759],[-0.7718,-0.8089],[-0.7416,-0.8418],[-0.7114,-0.8748],[-0.6784,-0.905],[-0.6454,-0.9297],[-0.6125,-0.9462],[-0.5795,-0.9654],[-0.5466,-0.9792],[-0.5136,-0.9874],[-0.4806,-0.9984],[-0.4477,-1.0011],[-0.4147,-1.0066],[-0.3818,-1.0176],[-0.3488,-1.0258],[-0.3159,-1.0341],[-0.2829,-1.0396],[-0.2499,-1.0423],[-0.217,-1.0451],[-0.184,-1.0451],[-0.1511,-1.0451],[-0.1181,-1.0478],[-0.0851,-1.0533],[-0.0522,-1.0698],[-0.0192,-1.078],[0.0137,-1.0863],[0.0467,-1.0918],[0.0797,-1.0945],[0.1126,-1.0973],[0.1456,-1.0973],[0.1785,-1.0973],[0.2115,-1.0945],[0.2444,-1.089],[0.2774,-1.0808],[0.3104,-1.0725],[0.3433,-1.0615],[0.3763,-1.0478],[0.4092,-1.0368],[0.4422,-1.0203],[0.4752,-1.0011],[0.5081,-0.9819],[0.5411,-0.9599],[0.574,-0.938],[0.6042,-0.9132],[0.6372,-0.8858],[0.6674,-0.8556],[0.6949,-0.8253],[0.7223,-0.7951],[0.7498,-0.7649],[0.7745,-0.732],[0.7965,-0.699],[0.8212,-0.666],[0.8404,-0.6331],[0.8542,-0.6001],[0.8707,-0.5672],[0.8844,-0.5342],[0.9036,-0.504],[0.9091,-0.471],[0.9201,-0.4381],[0.9283,-0.4051],[0.9338,-0.3722],[0.9393,-0.3392],[0.9448,-0.3062],[0.9476,-0.2733],[0.9476,-0.2403],[0.9476,-0.2074],[0.9476,-0.1744],[0.9421,-0.1414],[0.9393,-0.1085],[0.9421,-0.0755],[0.9366,-0.0426],[0.9201,-0.0096],[0.9091,0.0233],[0.8981,0.0563],[0.8871,0.0893],[0.8762,0.1222],[0.8624,0.1552],[0.8487,0.1881],[0.8322,0.2211],[0.8185,0.2541],[0.7993,0.287],[0.7855,0.3172],[0.7635,0.3447],[0.7526,0.3777],[0.7251,0.4079],[0.7031,0.4408],[0.6811,0.4738],[0.6564,0.504],[0.6345,0.537],[0.6152,0.5672],[0.5988,0.6001],[0.5823,0.6331],[0.5713,0.666],[0.5548,0.699],[0.5411,0.732],[0.5218,0.7594],[0.5081,0.7924],[0.4916,0.8253],[0.4642,0.8583],[0.4449,0.8913],[0.4202,0.9215],[0.3955,0.9544],[0.3653,0.9792],[0.3378,1.0121],[0.3049,1.0341],[0.2719,1.0588],[0.239,1.0698],[0.206,1.0835],[0.173,1.089],[0.1401,1.0918],[0.1071,1.0918],[0.0742,1.0973]],"rows":[[0.0632,0.0687,1.1],[-0.0522,0.2774,1.0533],[-0.1263,0.3433,1.0066],[-0.1923,0.3928,0.9599],[-0.239,0.423,0.9132],[-0.2719,0.4559,0.8665],[-0.3021,0.4971,0.8199],[-0.3296,0.5136,0.7732],[-0.3543,0.5438,0.7265],[-0.3818,0.5603,0.6798],[-0.4092,0.5823,0.6331],[-0.4422,0.6042,0.5864],[-0.4779,0.6317,0.5397],[-0.5136,0.6702,0.493],[-0.5493,0.7004,0.4463],[-0.5933,0.7306,0.3996],[-0.6372,0.7635,0.3529],[-0.6811,0.7938,0.3062],[-0.7251,0.813,0.2596],[-0.7608,0.8377,0.2129],[-0.7965,0.8569,0.1662],[-0.8267,0.8762,0.1195],[-0.8542,0.8926,0.0728],[-0.8762,0.9091,0.0261],[-0.8926,0.9256,-0.0206],[-0.9091,0.9421,-0.0673],[-0.9283,0.9421,-0.114],[-0.9421,0.9448,-0.1607],[-0.9448,0.9476,-0.2074],[-0.9503,0.9476,-0.2541],[-0.9531,0.9476,-0.3007],[-0.9531,0.9393,-0.3474],[-0.9476,0.9311,-0.3941],[-0.9421,0.9174,-0.4408],[-0.9311,0.9064,-0.4875],[-0.9201,0.8844,-0.5342],[-0.9036,0.8624,-0.5809],[-0.8816,0.8432,-0.6276],[-0.8597,0.8157,-0.6743],[-0.8322,0.7828,-0.721],[-0.802,0.7471,-0.7677],[-0.769,0.7059,-0.8144],[-0.7251,0.6619,-0.861],[-0.6757,0.6125,-0.9077],[-0.6015,0.5493,-0.9544],[-0.4504,0.4752,-1.0011],[-0.1181,0.3818,-1.0478],[0.0851,0.1813,-1.0973]],"w":1.9061173533083648,"h":2.2},"halfL":{"contour":[[0.3086,1.1],[0.2767,1.0704],[0.2471,1.0362],[0.2198,1.0021],[0.1947,0.9679],[0.1697,0.9337],[0.1469,0.8996],[0.1264,0.8654],[0.1082,0.8313],[0.09,0.7971],[0.0695,0.7675],[0.0353,0.7857],[0.0011,0.8039],[-0.033,0.8176],[-0.0672,0.8153],[-0.1013,0.8017],[-0.1355,0.788],[-0.1697,0.7629],[-0.2038,0.7379],[-0.2357,0.7037],[-0.263,0.6718],[-0.2881,0.6377],[-0.3131,0.6035],[-0.3336,0.5694],[-0.3519,0.5352],[-0.3724,0.501],[-0.3883,0.4669],[-0.4065,0.4327],[-0.427,0.3986],[-0.4452,0.3644],[-0.4612,0.3302],[-0.484,0.2961],[-0.509,0.2642],[-0.5318,0.23],[-0.5568,0.1981],[-0.5842,0.1663],[-0.6092,0.1344],[-0.632,0.1002],[-0.6525,0.066],[-0.673,0.0319],[-0.6889,-0.0023],[-0.7049,-0.0364],[-0.7185,-0.0706],[-0.7322,-0.1048],[-0.7413,-0.1389],[-0.7527,-0.1731],[-0.7686,-0.2072],[-0.7755,-0.2414],[-0.7709,-0.2756],[-0.7755,-0.3097],[-0.7755,-0.3439],[-0.7755,-0.3781],[-0.7732,-0.4122],[-0.7755,-0.4464],[-0.7618,-0.4805],[-0.755,-0.5147],[-0.7459,-0.5489],[-0.7436,-0.583],[-0.7254,-0.6149],[-0.7094,-0.6491],[-0.698,-0.6832],[-0.6798,-0.7174],[-0.657,-0.7493],[-0.6343,-0.7834],[-0.6092,-0.8176],[-0.5864,-0.8472],[-0.5568,-0.8768],[-0.5295,-0.9064],[-0.4976,-0.9337],[-0.468,-0.9679],[-0.4361,-0.9884],[-0.4065,-1.0112],[-0.3724,-1.0271],[-0.3382,-1.0453],[-0.304,-1.059],[-0.2699,-1.0795],[-0.2357,-1.0818],[-0.2016,-1.0886],[-0.1674,-1.0932],[-0.1332,-1.0954],[-0.0991,-1.0954],[-0.0649,-1.0932],[-0.0307,-1.0863],[0.0034,-1.0818],[0.0376,-1.0681],[0.0717,-1.0613],[0.1059,-1.059],[0.1401,-1.059],[0.1742,-1.059],[0.2084,-1.0567],[0.2425,-1.0545],[0.2767,-1.0499],[0.3109,-1.0408],[0.345,-1.0317],[0.3792,-1.0271],[0.4134,-1.018],[0.4475,-1.0043],[0.4817,-0.9884],[0.5158,-0.9634],[0.55,-0.9337],[0.5819,-0.9019],[0.6115,-0.8677],[0.6388,-0.8335],[0.6639,-0.7994],[0.6866,-0.7652],[0.7049,-0.7311],[0.7208,-0.6969],[0.7345,-0.6627],[0.7459,-0.6286],[0.755,-0.5944],[0.7618,-0.5602],[0.7686,-0.5261],[0.7709,-0.4919],[0.7732,-0.4578],[0.7755,-0.4236],[0.7709,-0.3894],[0.7755,-0.3553],[0.7686,-0.3211],[0.7572,-0.287],[0.7481,-0.2528],[0.7481,-0.2186],[0.7299,-0.1845],[0.7185,-0.1503],[0.7026,-0.1161],[0.6889,-0.082],[0.673,-0.0478],[0.657,-0.0159],[0.6365,0.0182],[0.616,0.0524],[0.5933,0.082],[0.5659,0.1161],[0.5386,0.148],[0.5113,0.1822],[0.4817,0.2164],[0.4566,0.2505],[0.4339,0.2847],[0.4111,0.3188],[0.3951,0.353],[0.3769,0.3872],[0.361,0.4213],[0.3473,0.4555],[0.3314,0.4896],[0.3154,0.5238],[0.2949,0.558],[0.2722,0.5921],[0.2471,0.6195],[0.2175,0.6445],[0.197,0.6764],[0.1628,0.6992],[0.1537,0.7288],[0.1674,0.7629],[0.1856,0.7971],[0.2061,0.8313],[0.2289,0.8654],[0.2562,0.8996],[0.2881,0.9315],[0.3223,0.9611],[0.3564,0.9793],[0.3906,0.9975],[0.386,1.0317],[0.3655,1.0658],[0.3314,1.0932]],"rows":[[0.3086,0.3131,1.1],[0.263,0.3724,1.0545],[0.222,0.3929,1.0066],[0.1879,0.3245,0.9611],[0.1537,0.2676,0.9133],[0.1287,0.2289,0.8677],[0.1013,0.1993,0.8199],[-0.156,0.1742,0.7743],[-0.2152,0.1537,0.7265],[-0.2562,0.1902,0.681],[-0.2904,0.2266,0.6331],[-0.3223,0.2767,0.5876],[-0.3496,0.3063,0.5398],[-0.3746,0.3291,0.4942],[-0.3997,0.3519,0.4464],[-0.4247,0.3701,0.4008],[-0.4498,0.3951,0.353],[-0.4794,0.4202,0.3052],[-0.5113,0.4498,0.2596],[-0.5454,0.484,0.2118],[-0.5842,0.5227,0.1663],[-0.6183,0.5637,0.1184],[-0.6502,0.6001,0.0729],[-0.673,0.632,0.0251],[-0.7003,0.6593,-0.0205],[-0.7163,0.6821,-0.0683],[-0.7345,0.7026,-0.1139],[-0.7481,0.7231,-0.1617],[-0.7686,0.7436,-0.2072],[-0.7709,0.7481,-0.2551],[-0.7732,0.7641,-0.3006],[-0.7755,0.7732,-0.3484],[-0.7755,0.7709,-0.3963],[-0.7755,0.7732,-0.4418],[-0.7595,0.7709,-0.4896],[-0.7504,0.7664,-0.5352],[-0.7436,0.7572,-0.583],[-0.7163,0.7459,-0.6286],[-0.7003,0.7299,-0.6764],[-0.673,0.7094,-0.7219],[-0.6434,0.6844,-0.7698],[-0.6115,0.6548,-0.8153],[-0.5728,0.616,-0.8631],[-0.5272,0.5751,-0.9087],[-0.4771,0.5249,-0.9565],[-0.4247,0.4543,-1.0021],[-0.3268,0.2767,-1.0499],[-0.1287,-0.1218,-1.0977]],"w":1.5554865424430644,"h":2.2},"leafdewy":"assets/v3/ASSETS3-leafdewy.webp","leafdewyDims":[112,155],"blossom":"assets/v3/ASSETS3-blossom.webp","branchbloom":"assets/v3/ASSETS3-branchbloom.webp","branchbloomDims":[389,148],"bark":"assets/v3/ASSETS3-bark.jpg","velvet":"assets/v3/ASSETS3-velvet.jpg","velvet_bump":"assets/v3/ASSETS3-velvet_bump.jpg"};
 const ASSETS2 = {"pear_ht_ink":"assets/v3/ASSETS2-pear_ht_ink.webp","pear_ht_pop":"assets/v3/ASSETS2-pear_ht_pop.webp","pear_ht_neon":"assets/v3/ASSETS2-pear_ht_neon.webp","sign_wayout":"assets/v3/ASSETS2-sign_wayout.webp","sign_push":"assets/v3/ASSETS2-sign_push.webp","sign_oneway":"assets/v3/ASSETS2-sign_oneway.webp","sign_nobugs":"assets/v3/ASSETS2-sign_nobugs.webp","sign_ahead":"assets/v3/ASSETS2-sign_ahead.webp","w_off":"assets/v3/ASSETS2-w_off.webp","w_record":"assets/v3/ASSETS2-w_record.webp","w_gate":"assets/v3/ASSETS2-w_gate.webp","w_3rd":"assets/v3/ASSETS2-w_3rd.webp","w_iiit":"assets/v3/ASSETS2-w_iiit.webp","w_gssoc":"assets/v3/ASSETS2-w_gssoc.webp","w_lead":"assets/v3/ASSETS2-w_lead.webp","w_pass":"assets/v3/ASSETS2-w_pass.webp","st_lgtm":"assets/v3/ASSETS2-st_lgtm.webp","st_95":"assets/v3/ASSETS2-st_95.webp","st_build":"assets/v3/ASSETS2-st_build.webp","tape":"assets/v3/ASSETS2-tape.webp","dims":{"pear_ht_ink":[320,480],"pear_ht_pop":[320,480],"pear_ht_neon":[320,480],"sign_wayout":[520,300],"sign_push":[300,420],"sign_oneway":[480,200],"sign_nobugs":[420,420],"sign_ahead":[440,440],"w_off":[699,149],"w_record":[694,162],"w_gate":[839,173],"w_3rd":[894,160],"w_iiit":[855,162],"w_gssoc":[768,171],"w_lead":[859,172],"w_pass":[800,164],"st_lgtm":[360,360],"st_95":[360,360],"st_build":[560,220],"tape":[300,70]},"gridpaper":"assets/v3/ASSETS2-gridpaper.jpg","checker":"assets/v3/ASSETS2-checker.jpg"};
-const ASSETS = {"pear":"assets/v3/ASSETS-pear.jpg","bump":"assets/v3/ASSETS-bump.jpg","leaf":"assets/v3/ASSETS-leaf.png","marble":"assets/v3/ASSETS-marble.jpg","flesh":"assets/v3/ASSETS-flesh.jpg","clouds":["assets/v3/ASSETS-clouds-0.webp","assets/v3/ASSETS-clouds-1.webp","assets/v3/ASSETS-clouds-2.webp","assets/v3/ASSETS-clouds-3.webp"],"profile":[[0.0,1.2],[0.244,1.18],[0.2769,1.1431],[0.3015,1.1062],[0.322,1.0693],[0.3343,1.0323],[0.3445,0.9954],[0.3568,0.9585],[0.3671,0.9216],[0.3732,0.8847],[0.3835,0.8478],[0.402,0.8109],[0.4061,0.7739],[0.4204,0.737],[0.4286,0.7001],[0.4491,0.6632],[0.4737,0.6263],[0.4973,0.5894],[0.5219,0.5525],[0.5506,0.5155],[0.5794,0.4786],[0.6081,0.4417],[0.6337,0.4048],[0.6583,0.3679],[0.686,0.331],[0.7055,0.2941],[0.7311,0.2571],[0.7444,0.2202],[0.7578,0.1833],[0.7711,0.1464],[0.7865,0.1095],[0.7957,0.0726],[0.807,0.0357],[0.8152,-0.0013],[0.8244,-0.0382],[0.8306,-0.0751],[0.8357,-0.112],[0.8408,-0.1489],[0.8419,-0.1858],[0.8419,-0.2227],[0.8408,-0.2597],[0.8357,-0.2966],[0.8295,-0.3335],[0.8213,-0.3704],[0.8111,-0.4073],[0.7988,-0.4442],[0.7855,-0.4811],[0.768,-0.5181],[0.7496,-0.555],[0.727,-0.5919],[0.7034,-0.6288],[0.6747,-0.6657],[0.6429,-0.7026],[0.6122,-0.7395],[0.5783,-0.7765],[0.5414,-0.8134],[0.4953,-0.8503],[0.4419,-0.8872],[0.3732,-0.9241],[0.2851,-0.961],[0.0123,-1.0],[0.0,-1.0]],"rmax":0.8418532455315146,"yTop":1.2005079962370648,"yBot":-1.020507996237065};
+const ASSETS = {"pear":"assets/v3/ASSETS-pear.jpg","bump":"assets/v3/ASSETS-bump.jpg","leaf":"assets/v3/ASSETS-leaf.webp","marble":"assets/v3/ASSETS-marble.jpg","flesh":"assets/v3/ASSETS-flesh.jpg","clouds":["assets/v3/ASSETS-clouds-0.webp","assets/v3/ASSETS-clouds-1.webp","assets/v3/ASSETS-clouds-2.webp","assets/v3/ASSETS-clouds-3.webp"],"profile":[[0.0,1.2],[0.244,1.18],[0.2769,1.1431],[0.3015,1.1062],[0.322,1.0693],[0.3343,1.0323],[0.3445,0.9954],[0.3568,0.9585],[0.3671,0.9216],[0.3732,0.8847],[0.3835,0.8478],[0.402,0.8109],[0.4061,0.7739],[0.4204,0.737],[0.4286,0.7001],[0.4491,0.6632],[0.4737,0.6263],[0.4973,0.5894],[0.5219,0.5525],[0.5506,0.5155],[0.5794,0.4786],[0.6081,0.4417],[0.6337,0.4048],[0.6583,0.3679],[0.686,0.331],[0.7055,0.2941],[0.7311,0.2571],[0.7444,0.2202],[0.7578,0.1833],[0.7711,0.1464],[0.7865,0.1095],[0.7957,0.0726],[0.807,0.0357],[0.8152,-0.0013],[0.8244,-0.0382],[0.8306,-0.0751],[0.8357,-0.112],[0.8408,-0.1489],[0.8419,-0.1858],[0.8419,-0.2227],[0.8408,-0.2597],[0.8357,-0.2966],[0.8295,-0.3335],[0.8213,-0.3704],[0.8111,-0.4073],[0.7988,-0.4442],[0.7855,-0.4811],[0.768,-0.5181],[0.7496,-0.555],[0.727,-0.5919],[0.7034,-0.6288],[0.6747,-0.6657],[0.6429,-0.7026],[0.6122,-0.7395],[0.5783,-0.7765],[0.5414,-0.8134],[0.4953,-0.8503],[0.4419,-0.8872],[0.3732,-0.9241],[0.2851,-0.961],[0.0123,-1.0],[0.0,-1.0]],"rmax":0.8418532455315146,"yTop":1.2005079962370648,"yBot":-1.020507996237065};
 
 const { gsap, ScrollTrigger, SplitText, ScrambleTextPlugin, Lenis } = window;
 gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin);
@@ -389,12 +402,51 @@ function drawCloud(g,w,h,puffs=14,seed=1){
 for (const k of ['pear','leaf','marble','clouds']) if (USER_ASSETS[k]) ASSETS[k] = USER_ASSETS[k];
 for (const k of ['gridpaper','checker']) if (USER_ASSETS[k]) ASSETS2[k] = USER_ASSETS[k];
 Object.assign(ASSETS2, USER_ASSETS.cutouts || {});
-const TL = new THREE.TextureLoader();
-function loadTex(u, srgb = true){ const t = TL.load(u); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
-const CLOUDS = ASSETS.clouds.map(u => ({ tex: loadTex(u), aspect: 1.45 })).concat(ASSETS3.pclouds.map(([u, a]) => ({ tex: loadTex(u), aspect: a, photo: true })));
+/* ───────── texture loading: retry + backoff, two priority tiers, off-thread decode, idle GPU upload ─────────
+   tier 0 (hero + about) starts at once; tier 1 (later scenes) starts once tier 0 has settled and the first
+   frame is on screen, so the hero is never starved of bandwidth. A load that fails 3 times falls back to a
+   procedural / flat image instead of leaving the material sampling an empty (black) texture.            */
+const IMGL = new THREE.ImageLoader();
+const TEXQ = [[], []], uploadQ = []; let tier0Left = 0, laterGo = false, firstFrame = false;
+const solidImg = css => makeCanvas(2, 2, (g, w, h) => { g.fillStyle = css; g.fillRect(0, 0, w, h); });
+function fetchImage(u, tries = 3){
+  return new Promise((res, rej) => {
+    let n = 0;
+    const go = () => IMGL.load(n ? u + (u.includes('?') ? '&' : '?') + 'retry=' + n : u,
+      img => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => res(img)), undefined,
+      err => { if (++n < tries) setTimeout(go, 500 * 3 ** (n - 1)); else rej(err); });
+    go();
+  });
+}
+function runTex(job){
+  fetchImage(job.u).catch(err => {
+    console.warn('texture failed after retries, using fallback:', job.u);
+    const fb = job.fallback; return typeof fb === 'function' ? fb() : solidImg(fb || (/\.jpe?g$/i.test(job.u) ? '#d9d2c7' : 'rgba(0,0,0,0)'));
+  }).then(img => {
+    job.t.image = img; job.t.needsUpdate = true; if (job.onLoad) job.onLoad(job.t);
+    uploadQ.push(job.t); pumpUploads();
+  }).finally(() => { if (job.tier === 0 && --tier0Left === 0) startLater(); });
+}
+function startLater(){ if (laterGo || tier0Left > 0 || !firstFrame) return; laterGo = true; TEXQ[1].splice(0).forEach(runTex); }
+setTimeout(() => { tier0Left = 0; startLater(); }, 6000); // never let a stuck hero image hold back the rest forever
+let pumping = false;
+const idle = window.requestIdleCallback ? cb => requestIdleCallback(cb, { timeout: 400 }) : cb => setTimeout(cb, 60);
+function pumpUploads(){ // one GPU upload per idle slot instead of a burst on the frame a scene first appears
+  if (pumping || !renderer) return; pumping = true;
+  idle(() => { pumping = false; const t = uploadQ.shift(); if (t) { renderer.initTexture(t); if (uploadQ.length) pumpUploads(); } });
+}
+function loadTex(u, srgb = true, { later = false, fallback, onLoad } = {}){
+  const t = new THREE.Texture(); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const job = { t, u, tier: later ? 1 : 0, fallback, onLoad };
+  if (later && !laterGo) TEXQ[1].push(job); else { if (!later) tier0Left++; runTex(job); }
+  return t;
+}
+const cloudFallback = i => () => makeCanvas(512, 352, (g, w, h) => drawCloud(g, w, h, 14, i + 1));
+const CLOUDS = ASSETS.clouds.map((u, i) => ({ tex: loadTex(u, true, { fallback: cloudFallback(i) }), aspect: 1.45 }))
+  .concat(ASSETS3.pclouds.map(([u, a], i) => ({ tex: loadTex(u, true, { fallback: cloudFallback(i + 4) }), aspect: a, photo: true })));
 
-// full-screen cloud wall for scene wipes
-const wipeCanvas = makeCanvas(1024,640,(g,w,h)=>{
+// full-screen cloud wall for scene wipes (only seen mid-transition, so it is painted after first frame)
+const paintWipe = () => { const wipeCanvas = makeCanvas(1024,640,(g,w,h)=>{
   g.fillStyle='#ffffff'; g.fillRect(0,0,w,h);
   const r = rng(99);
   for (let i=0;i<70;i++){
@@ -404,9 +456,10 @@ const wipeCanvas = makeCanvas(1024,640,(g,w,h)=>{
     g.fillStyle=gr; g.beginPath(); g.arc(x,y,rad,0,Math.PI*2); g.fill();
   }
 });
-document.querySelector('.fx-wipe').style.backgroundImage = `url(${wipeCanvas.toDataURL('image/jpeg',.82)})`;
+document.querySelector('.fx-wipe').style.backgroundImage = `url(${wipeCanvas.toDataURL('image/jpeg',.82)})`; };
 
-const pearCanvas = makeCanvas(1024,512,(g,w,h)=>{
+// procedural pear / marble paintings: now only built if the photo texture fails to load
+const pearCanvas = () => makeCanvas(1024,512,(g,w,h)=>{
   const lg = g.createLinearGradient(0,0,0,h);
   lg.addColorStop(0,'#8f9a33'); lg.addColorStop(.25,'#b9ad3a'); lg.addColorStop(.6,'#ddb23e'); lg.addColorStop(1,'#c58f2c');
   g.fillStyle=lg; g.fillRect(0,0,w,h);
@@ -419,10 +472,10 @@ const pearCanvas = makeCanvas(1024,512,(g,w,h)=>{
   for (let i=0;i<4200;i++){ g.fillStyle=`rgba(${90+40*r()|0},${55+30*r()|0},20,${.18+.35*r()})`; g.beginPath(); g.arc(w*r(), h*r(), .6+1.5*r(), 0, Math.PI*2); g.fill(); }
   g.globalAlpha=.08; for (let i=0;i<120;i++){ g.fillStyle=r()>.5?'#fff3c0':'#6b4a12'; g.fillRect(w*r(),0,1+2*r(),h); }
 });
-const pearTex = loadTex(ASSETS.pear); const pearBump = loadTex(ASSETS.bump, false);
-const leafTex = loadTex(ASSETS.leaf); const fleshTex = loadTex(ASSETS.flesh);
+const pearTex = loadTex(ASSETS.pear, true, { fallback: pearCanvas }); const pearBump = loadTex(ASSETS.bump, false, { fallback: '#808080' });
+const leafTex = loadTex(ASSETS.leaf); const fleshTex = loadTex(ASSETS.flesh, true, { fallback: '#f3e3b0' });
 
-const marbleCanvas = makeCanvas(512,512,(g,w,h)=>{
+const marbleCanvas = () => makeCanvas(512,512,(g,w,h)=>{
   g.fillStyle='#efe9e1'; g.fillRect(0,0,w,h);
   const r = rng(11);
   for (let i=0;i<26;i++){
@@ -431,7 +484,8 @@ const marbleCanvas = makeCanvas(512,512,(g,w,h)=>{
     while (y<h){ x += (r()-.5)*40; y += 20+30*r(); g.lineTo(x,y); } g.stroke();
   }
 });
-const marbleTex = loadTex(ASSETS.marble); marbleTex.wrapS = marbleTex.wrapT = THREE.RepeatWrapping;
+const marbleClones = [];
+const marbleTex = loadTex(ASSETS.marble, true, { fallback: marbleCanvas, onLoad: () => marbleClones.forEach(c => c.needsUpdate = true) }); marbleTex.wrapS = marbleTex.wrapT = THREE.RepeatWrapping;
 
 const glowTex = tex(makeCanvas(128,128,(g,w,h)=>{
   const gr=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);
@@ -442,6 +496,9 @@ const glowTex = tex(makeCanvas(128,128,(g,w,h)=>{
 /* ───────── renderer / scene ───────── */
 const canvas = document.getElementById('gl');
 let renderer;
+// adaptive resolution: start at the old fixed ratio, step down (never below 1×CSS px) only while frames are slow
+const DPR_MAX = Math.min(devicePixelRatio, MOBILE ? 1.5 : 1.75), DPR_MIN = Math.min(devicePixelRatio, 1);
+let dprCur = DPR_MAX;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: !MOBILE, powerPreference: 'high-performance' });
 } catch (e) { document.body.classList.add('no-gl'); }
@@ -449,12 +506,13 @@ try {
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(MOBILE ? 55 : 42, innerWidth/innerHeight, 0.05, 900);
 if (renderer) {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, MOBILE ? 1.5 : 1.75));
+  renderer.setPixelRatio(DPR_MAX);
   renderer.setSize(innerWidth, innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; // re-rendered on demand from tick()
 }
 
 // palettes per scene: [zenith, horizon]
@@ -484,7 +542,7 @@ scene.add(sky);
 scene.fog = new THREE.Fog(PAL[0][1].clone(), 16, MOBILE ? 52 : 62);
 
 if (renderer) { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .55;
-  if (USER_ASSETS.hdri) new HDRLoader().load(USER_ASSETS.hdri, t => { scene.environment = pm.fromEquirectangular(t).texture; scene.environmentIntensity = .9; t.dispose(); }); }
+  if (USER_ASSETS.hdri) import('three/addons/loaders/HDRLoader.js').then(({ HDRLoader }) => new HDRLoader().load(USER_ASSETS.hdri, t => { scene.environment = pm.fromEquirectangular(t).texture; scene.environmentIntensity = .9; t.dispose(); })); }
 scene.add(new THREE.HemisphereLight(0xd6e6ff, 0xf0c9a6, .75));
 const sun = new THREE.DirectionalLight(0xfff0d2, 2.6); sun.position.set(6, 9, 7); scene.add(sun); scene.add(sun.target);
 sun.castShadow = true; sun.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048);
@@ -618,7 +676,7 @@ const segCount = segs.length;
 
 // 04 EXPERIENCE — colonnade over a marble floor
 const exp = new THREE.Group(); scene.add(exp);
-const floorTex = marbleTex.clone(); floorTex.repeat.set(3, 14); floorTex.needsUpdate = true;
+const floorTex = marbleTex.clone(); floorTex.repeat.set(3, 14); marbleClones.push(floorTex); if (marbleTex.image) floorTex.needsUpdate = true;
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 64), new THREE.MeshStandardMaterial({ map: floorTex, roughness: .3, color: 0xf1ebe3 }));
 floor.rotation.x = -Math.PI/2; floor.position.set(0,-2.5,-104); exp.add(floor);
 for (let i=0;i<6;i++) for (const sx of [-1,1]) { const c = makeColumn(8, .55); c.position.set(sx*4.2, -2.5, -86 - i*7.2); exp.add(c); }
@@ -627,7 +685,7 @@ addClouds(new THREE.Vector3(0,-4,-104), 12*CF|0, new THREE.Vector3(40,3,50), [7,
 
 // 05 PROJECTS — orchard
 const orchard = new THREE.Group(); scene.add(orchard);
-const barkTex = loadTex(ASSETS3.bark); barkTex.wrapS = barkTex.wrapT = THREE.RepeatWrapping; barkTex.repeat.set(10, 1);
+const barkTex = loadTex(ASSETS3.bark, true, { later: true, fallback: '#6e4a2c' }); barkTex.wrapS = barkTex.wrapT = THREE.RepeatWrapping; barkTex.repeat.set(10, 1);
 const barkMat = new THREE.MeshStandardMaterial({ map: barkTex, bumpMap: barkTex, bumpScale: 2, roughness: .95 });
 const branchCurves = [
   [[-9,4.5,-134],[-4,3.6,-138],[0,4.2,-141],[4,3.4,-145],[9,4.4,-148]],
@@ -644,7 +702,7 @@ branchCurves.forEach((cv, bi) => {
 const SHOTS_PATH_A = new THREE.Vector3(-2.2,1.8,-130), SHOTS_PATH_B = new THREE.Vector3(1.8,2.8,-148.5);
 const leafCount = MOBILE ? 260 : 560;
 const [ldw, ldh] = ASSETS3.leafdewyDims; const leafPlane2 = new THREE.PlaneGeometry(.7*ldw/ldh, .7); leafPlane2.translate(-.35*ldw/ldh, -.35, 0);
-const leafMat2 = new THREE.MeshStandardMaterial({ map: loadTex(ASSETS3.leafdewy), alphaTest: .45, roughness: .4, side: THREE.DoubleSide });
+const leafMat2 = new THREE.MeshStandardMaterial({ map: loadTex(ASSETS3.leafdewy, true, { later: true }), alphaTest: .45, roughness: .4, side: THREE.DoubleSide });
 const leaves = new THREE.InstancedMesh(leafPlane2, leafMat2, leafCount);
 const dummy = new THREE.Object3D(), col = new THREE.Color();
 for (let i=0;i<leafCount;i++){
@@ -660,10 +718,10 @@ addClouds(new THREE.Vector3(0,-3,-150), 10*CF|0, new THREE.Vector3(40,4,30), [7,
 
 // 06 OFF THE RECORD — a tunnel of pasted paper, signs and cut-outs
 const collage = new THREE.Group(); scene.add(collage);
-const gridTex = loadTex(ASSETS2.gridpaper); gridTex.wrapS = gridTex.wrapT = THREE.RepeatWrapping; gridTex.repeat.set(6, 5);
+const gridTex = loadTex(ASSETS2.gridpaper, true, { later: true, fallback: '#efe6cf' }); gridTex.wrapS = gridTex.wrapT = THREE.RepeatWrapping; gridTex.repeat.set(6, 5);
 const tunnel = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 5.6, 56, MOBILE ? 40 : 72, 1, true), new THREE.MeshStandardMaterial({ map: gridTex, roughness: .92, side: THREE.DoubleSide }));
 tunnel.rotation.x = Math.PI/2; tunnel.position.set(0, 1.5, -191); collage.add(tunnel);
-const checkTex = loadTex(ASSETS2.checker); checkTex.wrapS = checkTex.wrapT = THREE.RepeatWrapping; checkTex.repeat.set(2, 3);
+const checkTex = loadTex(ASSETS2.checker, true, { later: true, fallback: '#e8dfc9' }); checkTex.wrapS = checkTex.wrapT = THREE.RepeatWrapping; checkTex.repeat.set(2, 3);
 const patchMats = [
   new THREE.MeshStandardMaterial({ map: checkTex, roughness: .9, side: THREE.DoubleSide }),
   new THREE.MeshStandardMaterial({ color: 0xe2262a, roughness: .85, side: THREE.DoubleSide }),
@@ -677,7 +735,7 @@ for (let i=0;i<9;i++){
 const cutouts = [];
 function addCut(key, h, x, y, z, ry = 0, rz = 0){
   const [w0, h0] = ASSETS2.dims[key] || [1, 1];
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(h * w0/h0, h), new THREE.MeshStandardMaterial({ map: loadTex(ASSETS2[key]), alphaTest: .4, roughness: .7, side: THREE.DoubleSide }));
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(h * w0/h0, h), new THREE.MeshStandardMaterial({ map: loadTex(ASSETS2[key], true, { later: true }), alphaTest: .4, roughness: .7, side: THREE.DoubleSide }));
   m.position.set(x, y, z); m.rotation.set(0, ry - x*.12, rz); m.userData = { y0: y, rz, ph: R()*6 }; collage.add(m); cutouts.push(m);
 }
 addCut('w_off', .75, -2.0, 3.3, -176, .2, -.06);   addCut('w_record', .85, 1.6, 2.5, -177.5, -.2, .05);
@@ -700,7 +758,7 @@ const stage = new THREE.Group(); scene.add(stage);
 const stagePear = makePear(); stagePear.scale.setScalar(1.25); stagePear.position.set(0, 1.4, -257); stage.add(stagePear);
 const stageCol = makeColumn(6, .5); stageCol.position.set(0, 1.4 - 1.25 - 6, -257); stage.add(stageCol);
 addClouds(new THREE.Vector3(0,-3,-265), 12*CF|0, new THREE.Vector3(36,6,14), [6,13], 13);
-const velTex = loadTex(ASSETS3.velvet), velBump = loadTex(ASSETS3.velvet_bump, false);
+const velTex = loadTex(ASSETS3.velvet, true, { later: true, fallback: '#9a4a78' }), velBump = loadTex(ASSETS3.velvet_bump, false, { later: true, fallback: '#808080' });
 [velTex, velBump].forEach(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2.5, 1); });
 const velvet = new THREE.MeshPhysicalMaterial({ map: velTex, bumpMap: velBump, bumpScale: 1.5, color: 0xd9c8e6, roughness: .8, sheen: 1, sheenColor: new THREE.Color(0xc98fc4), sheenRoughness: .35, side: THREE.DoubleSide });
 const curtains = [-1, 1].map(side => {
@@ -761,7 +819,7 @@ if (renderer) {
 scene.add(camera);
 const PLATE_D = 360;
 const plates = ['plate_sky', 'plate_orchard', 'plate_dusk'].map(k => {
-  const t = loadTex(ASSETS3[k]); const [w, h] = ASSETS3.plateDims[k];
+  const t = loadTex(ASSETS3[k], true, { later: k !== 'plate_sky' }); const [w, h] = ASSETS3.plateDims[k];
   const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0, depthWrite: false, fog: false }));
   m.userData.aspect = w / h; m.renderOrder = -1; m.position.z = -PLATE_D; camera.add(m); return m;
 });
@@ -788,8 +846,9 @@ const lookCurve = new THREE.CatmullRomCurve3(SHOTS.flatMap(s => [s[1], s[3]]), f
 const KN = SHOTS.length * 2;
 let keyT = [], ranges = [];
 
+let maxScroll = 1; // cached so tick() never reads layout
 function measure(){
-  const max = document.documentElement.scrollHeight - innerHeight;
+  const max = maxScroll = document.documentElement.scrollHeight - innerHeight;
   ranges = sections.map(sec => [sec.offsetTop / max, (sec.offsetTop + sec.offsetHeight - innerHeight) / max]);
   keyT = [];
   ranges.forEach(([a,b], i) => {
@@ -797,6 +856,7 @@ function measure(){
     keyT.push(i === ranges.length-1 ? 1 : a + (b-a)*.9);
   });
 }
+const _sPos = new THREE.Vector3(), _sLook = new THREE.Vector3(), _smp = { pos: _sPos, look: _sLook, from: 0, to: 0, u: 0, seg: 0 };
 function sample(p){
   let i = 0; while (i < KN-2 && p > keyT[i+1]) i++;
   const span = keyT[i+1] - keyT[i];
@@ -805,7 +865,8 @@ function sample(p){
   if (travel) u = easeIO(u);
   const s = (i + u) / (KN - 1);
   const from = Math.floor(i/2), to = travel ? from + 1 : from;
-  return { pos: posCurve.getPoint(s), look: lookCurve.getPoint(s), from, to, u: travel ? u : 0, seg: i };
+  posCurve.getPoint(s, _sPos); lookCurve.getPoint(s, _sLook);
+  _smp.from = from; _smp.to = to; _smp.u = travel ? u : 0; _smp.seg = i; return _smp; // reused: no per-frame garbage
 }
 
 /* ───────── DOM choreography ───────── */
@@ -859,11 +920,27 @@ addEventListener('pointermove', e => { mouse.x = e.clientX/innerWidth - .5; mous
 const tmpA = new THREE.Color(), tmpB = new THREE.Color();
 const PEARC = new THREE.Vector3(0,.3,0);
 
+// shadows: re-render the map only when a caster group that can be on screen is animating, or the sun (which
+// follows the look target) moved. Skills / the collage have no casters; the colonnade is static.
+const SHADOW_SET = [[hero, true], [about, true], [exp, false], [orchard, true], [stage, true]].map(([g, anim]) => {
+  const b = new THREE.Box3().setFromObject(g); return { g, anim, z0: b.min.z - 2, z1: b.max.z + 2 }; });
+const lastLook = new THREE.Vector3(1e9, 0, 0); let shadowSig = -1;
+
+// adaptive pixel ratio (enabled shortly after the loader leaves, so boot stalls don't count)
+let dprEma = 16, dprHold = 0, dprCap = DPR_MAX, dprLastUp = -1e9, adaptOn = false;
+function setDPR(d){
+  dprCur = d; renderer.setPixelRatio(d); renderer.setSize(innerWidth, innerHeight);
+  if (composer) composer.setPixelRatio(d);
+  if (fxPass) fxPass.uniforms.uRes.value.set(innerWidth*d, innerHeight*d);
+}
+
+// DOM write-through caches: only touch style/text when the value actually changes
+let wDive = '', wWipe = '', wScene = -1, wCam = '', wPct = '', wBar = '';
+
 let lastT = 0, pPrev = 0;
 function tick(time){
   const dt = Math.min(.1, time - lastT || .016); lastT = time;
-  const max = document.documentElement.scrollHeight - innerHeight;
-  pTarget = max > 0 ? clamp(scrollY / max) : 0;
+  pTarget = maxScroll > 0 ? clamp(scrollY / maxScroll) : 0;
   pSmooth += (pTarget - pSmooth) * (REDUCED ? 1 : 1 - Math.exp(-dt * 6));
   const t = time; // seconds (gsap ticker)
   const s = sample(pSmooth);
@@ -878,63 +955,73 @@ function tick(time){
   sun.target.position.copy(s.look); sun.position.copy(s.look).add(SUN_OFF);
   camera.rotation.z += Math.sin(t*.3) * .004;
 
+  // only the groups near the camera are drawn / animated
+  const cz = camera.position.z;
+  hero.visible = cz > -20; about.visible = cz < 4 && cz > -60; skills.visible = cz < -30 && cz > -95;
+  exp.visible = cz < -66 && cz > -150; orchard.visible = cz < -95 && cz > -190; collage.visible = cz < -150 && cz > -234; stage.visible = cz < -205;
+
   // atmosphere blends between scene palettes
   tmpA.copy(PAL[s.from][0]).lerp(PAL[s.to][0], s.u); tmpB.copy(PAL[s.from][1]).lerp(PAL[s.to][1], s.u);
   skyMat.uniforms.top.value.copy(tmpA); skyMat.uniforms.bot.value.copy(tmpB); skyMat.uniforms.time.value = t;
   scene.fog.color.copy(tmpB); sky.position.copy(camera.position);
-  plates.forEach((p, k) => { p.material.opacity = PLATE_W[s.from][k]*(1 - s.u) + PLATE_W[s.to][k]*s.u; p.visible = p.material.opacity > .01; p.material.map.offset.x = THREE.MathUtils.clamp(camera.position.x*.004, -.02, .02); });
+  const plateOff = THREE.MathUtils.clamp(camera.position.x*.004, -.02, .02);
+  for (let k = 0; k < plates.length; k++) { const p = plates[k]; p.material.opacity = PLATE_W[s.from][k]*(1 - s.u) + PLATE_W[s.to][k]*s.u; p.visible = p.material.opacity > .01; p.material.map.offset.x = plateOff; }
 
   // transitions: golden dive through the pear, cloud wipes elsewhere
   const dPear = camera.position.distanceTo(PEARC);
   const dive = s.seg === 1 ? 1 - smooth(.9, 3.4, dPear) : 0;
-  fxDive.style.opacity = REDUCED ? 0 : dive.toFixed(3);
+  const diveS = REDUCED ? '0' : dive.toFixed(3); if (diveS !== wDive) fxDive.style.opacity = wDive = diveS;
   const wipe = (s.seg % 2 === 1 && s.seg > 1 && s.seg !== 9) ? Math.pow(Math.sin(Math.PI * s.u), 6) * .92 : 0;
-  fxWipe.style.opacity = REDUCED ? 0 : wipe.toFixed(3);
+  const wipeS = REDUCED ? '0' : wipe.toFixed(3); if (wipeS !== wWipe) fxWipe.style.opacity = wWipe = wipeS;
 
   // hero
-  heroPear.rotation.y = t * .25 + pSmooth * 6; heroPear.rotation.z = Math.sin(t*.6) * .04;
-  heroPear.position.y = .3 + Math.sin(t*.8) * .06;
+  if (hero.visible) {
+    heroPear.rotation.y = t * .25 + pSmooth * 6; heroPear.rotation.z = Math.sin(t*.6) * .04;
+    heroPear.position.y = .3 + Math.sin(t*.8) * .06;
+  }
 
   // about: halves open as you settle in
-  const ra = ranges[1] || [0,1];
-  const open = smooth(ra[0], ra[0] + (ra[1]-ra[0])*.45, pSmooth);
-  halfA.position.x = .02 + open * 1.45; halfB.position.x = -.02 - open * 1.45;
-  halfA.rotation.y = THREE.MathUtils.lerp(-Math.PI/2, -.2, open) + Math.sin(t*.5)*.03; halfB.rotation.y = THREE.MathUtils.lerp(Math.PI/2, .2, open) - Math.sin(t*.5)*.03;
-  blossoms.forEach((b, i) => { b.position.y = b.userData.y0 + Math.sin(t*.5 + i) * .3; b.material.rotation = b.userData.r0 + Math.sin(t*.4 + i) * .15; });
-  about.rotation.y = Math.sin(t*.2) * .06;
-  floaters.forEach((p,i) => { p.rotation.y += p.userData.spin * .01; p.position.y = p.userData.y0 + Math.sin(t*.7 + i) * .25; });
+  if (about.visible) {
+    const ra = ranges[1] || [0,1];
+    const open = smooth(ra[0], ra[0] + (ra[1]-ra[0])*.45, pSmooth);
+    halfA.position.x = .02 + open * 1.45; halfB.position.x = -.02 - open * 1.45;
+    halfA.rotation.y = THREE.MathUtils.lerp(-Math.PI/2, -.2, open) + Math.sin(t*.5)*.03; halfB.rotation.y = THREE.MathUtils.lerp(Math.PI/2, .2, open) - Math.sin(t*.5)*.03;
+    for (let i = 0; i < blossoms.length; i++) { const b = blossoms[i]; b.position.y = b.userData.y0 + Math.sin(t*.5 + i) * .3; b.material.rotation = b.userData.r0 + Math.sin(t*.4 + i) * .15; }
+    about.rotation.y = Math.sin(t*.2) * .06;
+  }
+  for (let i = 0; i < floaters.length; i++) { const p = floaters[i]; p.rotation.y += p.userData.spin * .01; p.position.y = p.userData.y0 + Math.sin(t*.7 + i) * .25; }
 
   // skills: draw the constellation
   const rs = ranges[2] || [0,1];
   const draw = smooth(rs[0] - .02, rs[0] + (rs[1]-rs[0])*.6, pSmooth);
   lineGeo.setDrawRange(0, Math.floor(segCount * draw / 2) * 2);
-  skills.rotation.y = Math.sin(t*.1) * .08; skills.rotation.x = Math.sin(t*.13) * .03;
+  if (skills.visible) { skills.rotation.y = Math.sin(t*.1) * .08; skills.rotation.x = Math.sin(t*.13) * .03; }
 
   // orchard sway
-  pearHangs.forEach(p => { p.rotation.z = Math.sin(t*1.1 + p.userData.ph) * .08; p.position.x = p.userData.base.x + Math.sin(t*1.1 + p.userData.ph) * .05; });
+  if (orchard.visible) for (let i = 0; i < pearHangs.length; i++) { const p = pearHangs[i]; p.rotation.z = Math.sin(t*1.1 + p.userData.ph) * .08; p.position.x = p.userData.base.x + Math.sin(t*1.1 + p.userData.ph) * .05; }
 
   // contact: curtain opens on arrival
   const rc = ranges[6] || [0,1];
   const o = smooth(rc[0] - .03, rc[0] + (rc[1]-rc[0])*.55, pSmooth);
-  const cz = camera.position.z;
-  hero.visible = cz > -20; about.visible = cz < 4 && cz > -60; skills.visible = cz < -30 && cz > -95;
-  exp.visible = cz < -66 && cz > -150; orchard.visible = cz < -95 && cz > -190; collage.visible = cz < -150 && cz > -234; stage.visible = cz < -205;
   if (stage.visible && frame % (MOBILE ? 2 : 1) === 0) updateCurtains(o, t);
-  stagePear.rotation.y = t * .3;
+  if (stage.visible) stagePear.rotation.y = t * .3;
 
   // clouds drift
-  cloudSprites.forEach(c => { c.position.x = c.userData.x0 + Math.sin(t*.05 + c.userData.x0) * 2 + c.userData.drift * t * .2 % 3; });
+  for (let i = 0; i < cloudSprites.length; i++) { const c = cloudSprites[i]; c.position.x = c.userData.x0 + Math.sin(t*.05 + c.userData.x0) * 2 + c.userData.drift * t * .2 % 3; }
 
-  // HUD
+  // HUD (strings compared before writing, so idle frames cost no style/layout work)
   if (frame % 4 === 0) {
     const sceneIdx = s.u > .5 ? s.to : s.from;
-    hudScene.firstChild.textContent = `scene ${String(sceneIdx+1).padStart(2,'0')}/07 `; hudRec.style.display = sceneIdx === 5 ? 'inline' : 'none';
-    hudName.textContent = `:: ${sections[sceneIdx].dataset.name}`;
-    hudCam.textContent = `cam ${camera.position.x.toFixed(2)} ${camera.position.y.toFixed(2)} ${camera.position.z.toFixed(2)}`;
-    hudPct.textContent = String(Math.round(pSmooth*100)).padStart(3,'0') + '%';
-    hudBar.style.width = (pSmooth*100).toFixed(1) + '%';
-    ticks.forEach((k,i) => k.classList.toggle('on', i <= sceneIdx));
-    navLinks.forEach((k,i) => k.classList.toggle('on', i === sceneIdx));
+    if (sceneIdx !== wScene) {
+      wScene = sceneIdx;
+      hudScene.firstChild.textContent = `scene ${String(sceneIdx+1).padStart(2,'0')}/07 `; hudRec.style.display = sceneIdx === 5 ? 'inline' : 'none';
+      hudName.textContent = `:: ${sections[sceneIdx].dataset.name}`;
+      ticks.forEach((k,i) => k.classList.toggle('on', i <= sceneIdx));
+      navLinks.forEach((k,i) => k.classList.toggle('on', i === sceneIdx));
+    }
+    const cam = `cam ${camera.position.x.toFixed(2)} ${camera.position.y.toFixed(2)} ${camera.position.z.toFixed(2)}`; if (cam !== wCam) hudCam.textContent = wCam = cam;
+    const pct = String(Math.round(pSmooth*100)).padStart(3,'0') + '%'; if (pct !== wPct) hudPct.textContent = wPct = pct;
+    const bar = (pSmooth*100).toFixed(1) + '%'; if (bar !== wBar) hudBar.style.width = wBar = bar;
   }
   frame++;
   // glitch layer — strongest while travelling, constant low hum inside the collage
@@ -947,9 +1034,28 @@ function tick(time){
     U.uTone.value = cw * .45;
     U.uFlash.value = s.seg === 9 ? (s.u > .46 && s.u < .5 ? .9 : s.u >= .5 && s.u < .54 ? -1 : 0) : (s.seg === 11 && s.u > .48 && s.u < .52 ? .85 : 0);
     U.uTime.value = t;
+    // the pass is an exact identity when all of these are 0; below these thresholds the largest shift is < .25px
+    fxPass.enabled = U.uRGB.value > 2e-4 || U.uSlice.value > 1e-3 || U.uTone.value > 1e-3 || U.uFlash.value !== 0;
+  } else if (fxPass) fxPass.enabled = false;
+  if (collage.visible) for (let i = 0; i < cutouts.length; i++) { const m = cutouts[i]; m.position.y = m.userData.y0 + Math.sin(t*.9 + m.userData.ph) * .08; m.rotation.z = m.userData.rz + Math.sin(t*.6 + m.userData.ph) * .04; }
+
+  if (renderer) {
+    let sig = 0, anim = false;
+    for (let i = 0; i < SHADOW_SET.length; i++) { const e = SHADOW_SET[i];
+      if (e.g.visible && e.z0 < cz + 2 && e.z1 > cz - 62) { sig |= 1 << i; if (e.anim) anim = true; } }
+    const lookMoved = lastLook.distanceToSquared(s.look) > 1e-12; lastLook.copy(s.look);
+    if (anim || (sig && lookMoved) || sig !== shadowSig) renderer.shadowMap.needsUpdate = true;
+    shadowSig = sig;
+
+    if (adaptOn) { // adaptive pixel ratio with hysteresis; a step back up that immediately fails caps the ratio
+      dprEma += (dt*1000 - dprEma) * .06;
+      if (dprHold > 0) dprHold--;
+      else if (dprEma > 30 && dprCur > DPR_MIN) { if (frame - dprLastUp < 240) dprCap = Math.max(DPR_MIN, dprCur - .25); setDPR(Math.max(DPR_MIN, dprCur - .25)); dprHold = 90; dprEma = 22; }
+      else if (dprEma < 19 && dprCur < dprCap) { setDPR(Math.min(dprCap, dprCur + .25)); dprLastUp = frame; dprHold = 180; }
+    }
   }
-  cutouts.forEach(m => { if (!collage.visible) return; m.position.y = m.userData.y0 + Math.sin(t*.9 + m.userData.ph) * .08; m.rotation.z = m.userData.rz + Math.sin(t*.6 + m.userData.ph) * .04; });
   if (composer) composer.render(); else if (renderer) renderer.render(scene, camera);
+  if (!firstFrame) { firstFrame = true; startLater(); idle(paintWipe); }
 }
 
 function resize(){
@@ -966,13 +1072,15 @@ if (fxPass) fxPass.uniforms.uRes.value.set(innerWidth*renderer.getPixelRatio(), 
 /* ───────── boot ───────── */
 const loader = document.getElementById('loader'), pct = loader.querySelector('.pct');
 const counter = { v: 0 };
+// compile every scene's programs up front, while the loader still covers the page (deferring it was measured:
+// it only moved multi-second compile stalls into the first scroll on a GPU without KHR_parallel_shader_compile)
 if (renderer) renderer.compile(scene, camera);
 gsap.ticker.add(tick);
 Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]).then(() => {
   ScrollTrigger.refresh(); measure();
   gsap.to(counter, { v: 100, duration: REDUCED ? .1 : 1.1, ease: 'power2.inOut', onUpdate: () => pct.textContent = Math.round(counter.v),
     onComplete: () => {
-      gsap.to(loader, { yPercent: -100, duration: 1.1, ease: 'expo.inOut', onComplete: () => loader.remove() });
+      gsap.to(loader, { yPercent: -100, duration: 1.1, ease: 'expo.inOut', onComplete: () => { loader.remove(); if (renderer) setTimeout(() => adaptOn = true, 2000); } });
       const h = document.querySelector('.hero');
       gsap.from(h.querySelectorAll('h1 span'), { yPercent: 60, autoAlpha: 0, duration: 1.4, ease: 'expo.out', stagger: .12, delay: .45 });
       gsap.from(h.querySelectorAll('.lede,.chip,.scroll-cue'), { y: 20, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: .06, delay: .8 });
