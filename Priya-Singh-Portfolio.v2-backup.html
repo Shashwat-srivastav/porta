@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Priya Singh — Software Engineer</title>
+<meta name="theme-color" content="#1f5fe0" />
+<meta name="description" content="Priya Singh — software engineer specialising in Java test automation and full-stack development." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css" />
+<style>
+:root{
+  --ink:#0d1533; --paper:#fbf4ee; --gold:#e3b04b; --blush:#f2c9cf; --sky:#2a6ef0;
+  --serif:"Instrument Serif", Georgia, serif; --script:"Pinyon Script", cursive;
+  --mono:"JetBrains Mono", ui-monospace, monospace; --sans:"Inter", system-ui, sans-serif;
+  --pad:clamp(18px,3.2vw,44px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#1f5fe0}
+body{font-family:var(--sans);color:#fff;background:transparent;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.no-gl{background:linear-gradient(180deg,#1f5fe0,#8fc0ff 60%,#f2c9cf)}
+a{color:inherit}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+
+/* transition layers */
+.fx{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:2}
+.fx-dive{background:radial-gradient(circle at 50% 45%,#ffe9a8 0%,#f0b94a 35%,#b8731d 75%,#5a3510 100%)}
+.fx-wipe{background-color:transparent;background-size:cover;background-position:center;mix-blend-mode:screen}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:3;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at center,transparent 55%,rgba(5,10,40,.35) 100%)}
+
+/* HUD — the terminal half of the blend */
+.hud{position:fixed;z-index:20;font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:lowercase;pointer-events:none;mix-blend-mode:difference;color:#fff}
+.hud-tl{top:var(--pad);left:var(--pad);pointer-events:auto}
+.hud-tl a{text-decoration:none;font-size:13px}
+.hud-tl a b{font-weight:500}
+.hud-tr{top:var(--pad);right:var(--pad);text-align:right}
+.hud-bl{bottom:var(--pad);left:var(--pad);opacity:.85}
+.hud-br{bottom:var(--pad);right:var(--pad);width:min(240px,40vw)}
+.bar{height:1px;background:rgba(255,255,255,.35);position:relative;margin-top:8px}
+.bar i{position:absolute;left:0;top:0;height:1px;background:#fff;width:0}
+.ticks{display:flex;justify-content:space-between;margin-top:6px}
+.ticks span{width:5px;height:5px;border:1px solid #fff;border-radius:50%;transition:background .3s}
+.ticks span.on{background:#fff}
+nav.menu{position:fixed;top:var(--pad);left:50%;transform:translateX(-50%);z-index:21;display:flex;gap:4px;padding:5px;border-radius:999px;
+  background:rgba(255,255,255,.14);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.28)}
+nav.menu a{font-family:var(--mono);font-size:11px;text-decoration:none;padding:7px 12px;border-radius:999px;color:#fff;transition:background .3s,color .3s}
+nav.menu a.on{background:#fff;color:var(--ink)}
+.cursor-hint{font-family:var(--mono)}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* scenes */
+main{position:relative;z-index:10}
+.scene{position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;padding:calc(var(--pad) + 56px) var(--pad) calc(var(--pad) + 40px);pointer-events:none}
+.panel{pointer-events:auto;max-width:min(560px,92vw)}
+.panel.right{margin-left:auto}
+.panel.center{margin:auto;text-align:center;max-width:min(980px,94vw)}
+.v-end{align-items:flex-end}.v-center{align-items:center}.v-start{align-items:flex-start}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.06em;opacity:.9;margin-bottom:18px;display:inline-block}
+.kicker::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:10px;vertical-align:middle;box-shadow:0 0 12px var(--gold)}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:.92;letter-spacing:-.02em}
+h2{font-size:clamp(44px,6.4vw,96px);margin-bottom:22px;text-shadow:0 2px 30px rgba(0,20,80,.25)}
+h2 em,h1 em{font-family:var(--script);font-style:normal;font-weight:400;letter-spacing:0;font-size:1.05em;line-height:1}
+p.lede{font-size:clamp(15px,1.25vw,18px);line-height:1.6;max-width:46ch;opacity:.95}
+.dark{color:var(--ink)} .dark h2{text-shadow:none}
+.glass{background:rgba(255,255,255,.12);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.3);border-radius:18px}
+.dark .glass{background:rgba(255,255,255,.45);border-color:rgba(13,21,51,.12)}
+
+/* hero */
+.hero h1{font-size:clamp(84px,15vw,250px);line-height:.8}
+.hero h1 .l1{display:block}
+.hero h1 .l2{display:block;font-family:var(--script);font-size:.62em;margin:-.05em 0 0 .9em;color:#ffe3a1;line-height:1.1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-family:var(--mono);font-size:11px;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dark .chip{border-color:rgba(13,21,51,.25);background:rgba(255,255,255,.4)}
+.scroll-cue{position:absolute;left:50%;bottom:calc(var(--pad) + 6px);transform:translateX(-50%);font-family:var(--mono);font-size:11px;text-align:center;opacity:.9}
+.scroll-cue i{display:block;width:1px;height:44px;margin:10px auto 0;background:linear-gradient(#fff,transparent);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.stat{padding:14px 14px 12px}
+.stat b{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.4vw,52px);line-height:1;display:block}
+.stat span{font-family:var(--mono);font-size:10.5px;opacity:.75}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+.skill{padding:14px 16px}
+.skill h3{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
+.skill p{font-family:var(--serif);font-size:clamp(19px,1.6vw,24px);line-height:1.15}
+.skill.wide{grid-column:span 2}
+
+/* experience */
+.roles{list-style:none;display:grid;gap:10px}
+.role{padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 14px}
+.role h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,32px);line-height:1}
+.role time{font-family:var(--mono);font-size:10.5px;opacity:.75;white-space:nowrap;align-self:start;margin-top:6px}
+.role .org{font-family:var(--mono);font-size:11px;color:#ffe3a1;grid-column:1/-1}
+.role p{grid-column:1/-1;font-size:14px;line-height:1.5;opacity:.9;margin-top:4px}
+.edu{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+
+/* projects */
+.projects .panel{max-width:min(760px,94vw)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .4s}
+.card:hover{transform:translateY(-4px);background:rgba(255,255,255,.2)}
+.card .no{font-family:var(--mono);font-size:10.5px;opacity:.7;display:flex;justify-content:space-between}
+.card h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2vw,30px);line-height:1.02}
+.card p{font-size:13.5px;line-height:1.5;opacity:.92}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+.tags span{font-family:var(--mono);font-size:10px;padding:4px 7px;border-radius:6px;background:rgba(255,255,255,.16)}
+.more{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+
+/* contact */
+.contact h2{font-size:clamp(56px,9vw,150px)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.btn{font-family:var(--mono);font-size:12.5px;text-decoration:none;padding:14px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s,color .3s,transform .3s}
+.btn:hover{background:#fff;color:var(--ink);transform:translateY(-2px)}
+.btn.solid{background:#fff;color:var(--ink)}
+.btn.solid:hover{background:var(--gold)}
+footer{font-family:var(--mono);font-size:10.5px;opacity:.75;margin-top:36px}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:#0d1533;display:flex;align-items:flex-end;justify-content:space-between;padding:var(--pad);font-family:var(--mono);font-size:13px;color:#fff}
+#loader .pct{font-family:var(--serif);font-size:clamp(80px,14vw,200px);line-height:.8}
+
+/* split text masks */
+.line-mask{overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+
+@media (max-width:760px){
+  nav.menu{display:none}
+  .pin{padding:calc(var(--pad) + 40px) 16px calc(var(--pad) + 46px)}
+  .panel,.panel.right{margin:0;max-width:100%}
+  .v-center,.v-start{align-items:flex-end}
+  .stats{gap:6px}.stat{padding:10px}
+  .skills{grid-template-columns:1fr 1fr;gap:6px}.skill{padding:10px 12px}
+  .skill p{font-size:17px}
+  .cards{grid-template-columns:1fr 1fr;gap:6px}
+  .card{padding:11px;gap:5px}.card p{display:none}.card h3{font-size:19px}
+  .role{padding:11px 13px}.role p{font-size:12.5px}
+  .hud-br{width:34vw}
+  .hud-bl{display:none}
+  .pin .panel{padding:16px;border-radius:20px;background:rgba(10,18,60,.32);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+  .pin .panel.dark{background:rgba(255,246,242,.55)}
+  .hero .pin .panel{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
+  .glass{background:rgba(255,255,255,.1)}
+  h2{margin-bottom:14px}
+  p.lede{font-size:14.5px}
+}
+@media (prefers-reduced-motion: reduce){ .grain{animation:none} .scroll-cue i{animation:none} }
+
+/* Reliable visual fallback: the portfolio remains readable when WebGL/CDNs are unavailable. */
+@keyframes loaderFailsafe { 0%,82% { opacity:1; visibility:visible; } 92%,100% { opacity:0; visibility:hidden; } }
+#loader { animation:loaderFailsafe 8s linear forwards; }
+body.no-gl, body.static-fallback { background: linear-gradient(155deg,#163d9c 0%,#5289d7 45%,#f0c9ce 100%); }
+body.no-gl #gl, body.static-fallback #gl { display:none !important; }
+body.no-gl .fx, body.static-fallback .fx { display:none !important; }
+body.no-gl .scene, body.static-fallback .scene { isolation:isolate; background-size:cover; background-position:center; background-attachment:fixed; }
+body.no-gl .hero, body.static-fallback .hero { background-image:linear-gradient(90deg,rgba(9,25,79,.38),rgba(9,25,79,.04)),url('assets/hero-dusk.jpg'); }
+body.no-gl .about, body.static-fallback .about { background-image:linear-gradient(90deg,rgba(255,231,224,.78),rgba(255,231,224,.32)),url('assets/orchard-path.jpg'); }
+body.no-gl .skills-s, body.static-fallback .skills-s { background-image:linear-gradient(135deg,rgba(5,17,70,.82),rgba(29,76,174,.66)),url('assets/sky-clouds.jpg'); }
+body.no-gl #experience, body.static-fallback #experience { background-image:linear-gradient(135deg,rgba(16,43,112,.58),rgba(22,67,156,.35)),url('assets/sky-clouds.jpg'); }
+body.no-gl .projects, body.static-fallback .projects { background-image:linear-gradient(135deg,rgba(28,55,100,.55),rgba(67,43,25,.22)),url('assets/orchard-path.jpg'); }
+body.no-gl .contact, body.static-fallback .contact { background-image:linear-gradient(135deg,rgba(12,30,92,.48),rgba(105,46,83,.3)),url('assets/contact-dusk.jpg'); }
+body.no-gl .panel, body.static-fallback .panel { opacity:1 !important; visibility:visible !important; transform:none !important; filter:none !important; }
+body.no-gl .panel *, body.static-fallback .panel * { visibility:visible !important; }
+body.no-gl .scroll-cue, body.static-fallback .scroll-cue { opacity:.9 !important; visibility:visible !important; }
+body.no-gl .pin .panel, body.static-fallback .pin .panel { background:rgba(8,18,54,.34); border:1px solid rgba(255,255,255,.18); border-radius:20px; padding:22px; backdrop-filter:blur(12px); }
+body.no-gl .pin .panel.dark, body.static-fallback .pin .panel.dark { background:rgba(255,247,242,.72); color:#0d1533; }
+body.no-gl #loader, body.static-fallback #loader { display:none !important; }
+@media (max-width:760px) {
+  body.no-gl .pin .panel, body.static-fallback .pin .panel { padding:16px; }
+  body.no-gl .hero .pin .panel, body.static-fallback .hero .pin .panel { background:none; border:0; padding:0; backdrop-filter:none; }
+}
+
+</style>
+<script>
+/* Fail-open: never let a failed CDN, module import, or WebGL context leave a blank page. */
+(function () {
+  var activated = false;
+  function showFallback(reason) {
+    if (activated) return;
+    activated = true;
+    if (document.body) document.body.classList.add('no-gl', 'static-fallback');
+    var loader = document.getElementById('loader');
+    if (loader) loader.remove();
+    if (reason) console.warn('Portfolio running in static fallback mode:', reason);
+  }
+  window.__priyaShowFallback = showFallback;
+  window.addEventListener('error', function (event) {
+    if (event.target && event.target.tagName === 'SCRIPT') showFallback('A remote script failed to load.');
+    else if (event instanceof ErrorEvent) showFallback(event.message || 'A script error occurred.');
+  }, true);
+  window.addEventListener('unhandledrejection', function () { showFallback('A module or asynchronous dependency failed.'); });
+  window.setTimeout(function () {
+    if (document.getElementById('loader')) showFallback('Animation initialization timed out.');
+  }, 8500);
+})();
+</script>
+
+</head>
+<body>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="fx fx-dive" aria-hidden="true"></div>
+<div class="fx fx-wipe" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div id="loader" aria-live="polite">
+  <div>priya@portfolio ~ $ initializing experience<span class="blink">_</span></div>
+  <div class="pct">0</div>
+</div>
+
+<div class="hud hud-tl"><a href="#home" data-nav><b>priya</b>.dev</a></div>
+<nav class="menu" aria-label="Sections">
+  <a href="#home" data-nav>home</a><a href="#about" data-nav>about</a><a href="#skills" data-nav>skills</a>
+  <a href="#experience" data-nav>experience</a><a href="#projects" data-nav>projects</a><a href="#contact" data-nav>contact</a>
+</nav>
+<div class="hud hud-tr"><div id="hud-scene">scene 01/06</div><div id="hud-name" style="opacity:.7">:: home</div></div>
+<div class="hud hud-bl"><div id="hud-cam">cam 0.00 0.00 0.00</div><div style="opacity:.7">three.js · gsap · lenis</div></div>
+<div class="hud hud-br"><div style="display:flex;justify-content:space-between"><span>progress</span><span id="hud-pct">000%</span></div><div class="bar"><i id="hud-bar"></i></div><div class="ticks" id="ticks"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+
+<main>
+  <!-- 01 HERO — sky, pedestal, the pear -->
+  <section class="scene hero" id="home" data-name="home" style="height:200vh">
+    <div class="pin v-end">
+      <div class="panel">
+        <span class="kicker" data-scramble>$ ./init --experience</span>
+        <h1><span class="l1">Priya</span><span class="l2">Singh</span></h1>
+        <p class="lede" style="margin-top:18px">Software engineer. I write the tests <em style="font-family:var(--serif);font-style:italic">before</em> the bugs arrive — Java test automation &amp; full-stack development.</p>
+        <div class="meta"><span class="chip">Noida, IN</span><span class="chip">open to remote / hybrid</span><span class="chip">Cognizant</span></div>
+      </div>
+      <div class="scroll-cue">scroll to dive<i></i></div>
+    </div>
+  </section>
+
+  <!-- 02 ABOUT — inside the pear, pink ground -->
+  <section class="scene about" id="about" data-name="about" style="height:220vh">
+    <div class="pin v-center">
+      <div class="panel dark">
+        <span class="kicker" data-scramble>$ cat about.md</span>
+        <h2 data-split>Quality is a craft, <em>not a checkbox</em></h2>
+        <p class="lede">Programmer Analyst Trainee at Cognizant, where I built a Selenium + TestNG automation framework from the ground up. B.Tech in CSE with Data Science from JSS Academy of Technical Education, Noida. GATE 2024 qualified in Computer Science.</p>
+        <div class="stats">
+          <div class="stat glass"><b data-count="95">0</b><span>% automation rate</span></div>
+          <div class="stat glass"><b data-count="60" data-suffix="+">0</b><span>test cases shipped</span></div>
+          <div class="stat glass"><b data-count="40" data-suffix="%">0</b><span>coverage increase</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 SKILLS — constellation -->
+  <section class="scene skills-s" id="skills" data-name="skills" style="height:240vh">
+    <div class="pin v-center">
+      <div class="panel right">
+        <span class="kicker" data-scramble>$ ls -la ./skills</span>
+        <h2 data-split>A map of <em>the stack</em></h2>
+        <div class="skills">
+          <div class="skill glass"><h3>Languages</h3><p>Java · Python · SQL · JavaScript · C</p></div>
+          <div class="skill glass"><h3>Test automation</h3><p>Selenium WebDriver · TestNG · Cucumber</p></div>
+          <div class="skill glass"><h3>CI/CD &amp; DevOps</h3><p>Jenkins · Docker · Maven · Git</p></div>
+          <div class="skill glass"><h3>Backend &amp; data</h3><p>Flask · MySQL · MongoDB</p></div>
+          <div class="skill glass wide"><h3>Machine learning</h3><p>Scikit-learn · OpenCV · NumPy · Pandas</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 EXPERIENCE — colonnade -->
+  <section class="scene" id="experience" data-name="experience" style="height:260vh">
+    <div class="pin v-center">
+      <div class="panel">
+        <span class="kicker" data-scramble>$ git log --author=priya</span>
+        <h2 data-split>Built on <em>columns</em></h2>
+        <ol class="roles">
+          <li class="role glass"><h3>Programmer Analyst Trainee</h3><time>Dec 2023 — now</time><span class="org">Cognizant</span><p>Designed a test automation framework (Selenium, Page Object Model, TestNG) — 95% automation rate, 60+ test cases, 40% coverage increase.</p></li>
+          <li class="role glass"><h3>Open Source Contributor</h3><time>May — Aug 2023</time><span class="org">GirlScript Summer of Code '23</span><p>Contributions across open-source projects in Python and Java.</p></li>
+          <li class="role glass"><h3>Vice Lead</h3><time>college</time><span class="org">Coding Ninjas Club</span><p>Mentored students in programming and software development.</p></li>
+        </ol>
+        <div class="edu"><span class="chip">GATE 2024 — qualified (CS)</span><span class="chip">3rd place · SDG Hack-a-thon, IIIT Delhi</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 PROJECTS — orchard -->
+  <section class="scene projects" id="projects" data-name="projects" style="height:280vh">
+    <div class="pin v-center">
+      <div class="panel right">
+        <span class="kicker" data-scramble>$ ls ./projects</span>
+        <h2 data-split>From the <em>orchard</em></h2>
+        <div class="cards">
+          <article class="card glass"><div class="no"><span>01</span><span>automation</span></div><h3>CarWash Services Automation Framework</h3><p>Selenium WebDriver + Page Object Model with TestNG, Cucumber BDD, Excel-driven data and parallel execution. 95% coverage, 60+ cases, Jenkins CI.</p><div class="tags"><span>Selenium</span><span>TestNG</span><span>Cucumber</span><span>Jenkins</span></div></article>
+          <article class="card glass"><div class="no"><span>02</span><span>machine learning</span></div><h3>Legendary Cricketer Classifier</h3><p>Image classification system at 94% accuracy, served through a Flask app.</p><div class="tags"><span>Python</span><span>scikit-learn</span><span>OpenCV</span><span>Flask</span></div></article>
+          <article class="card glass"><div class="no"><span>03</span><span>mobile</span></div><h3>Zealicon 2k24 Official App</h3><p>College tech-fest app — 500+ downloads, 5K+ event attendees.</p><div class="tags"><span>Flutter</span><span>Riverpod</span><span>Firebase</span></div></article>
+          <article class="card glass"><div class="no"><span>04</span><span>open source</span></div><h3>GSSoC '23 Contributions</h3><p>Open-source work shipped during GirlScript Summer of Code 2023.</p><div class="tags"><span>Git</span><span>Python</span><span>Java</span></div></article>
+        </div>
+        <div class="more"><a class="btn" href="https://github.com/priyasinghchgs" target="_blank" rel="noopener">more on github ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 CONTACT — curtain -->
+  <section class="scene contact" id="contact" data-name="contact" style="height:220vh">
+    <div class="pin v-center">
+      <div class="panel center">
+        <span class="kicker" data-scramble>$ ssh priya@hire</span>
+        <h2 data-split>Let's build <em>something reliable</em></h2>
+        <div class="btns">
+          <a class="btn solid" href="mailto:priyasinghchgs@gmail.com?subject=Interview%20Request">priyasinghchgs@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/priya-singh-368208231" target="_blank" rel="noopener">linkedin ↗</a>
+          <a class="btn" href="https://github.com/priyasinghchgs" target="_blank" rel="noopener">github ↗</a>
+          <a class="btn" href="https://shashwat-srivastav.github.io/porta/Priya-Singh-Resume.pdf" target="_blank" rel="noopener">resume.pdf ↓</a>
+        </div>
+        <footer>portfolio v3.0 — rendered live in WebGL · © Priya Singh</footer>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const { gsap, ScrollTrigger, SplitText, ScrambleTextPlugin, Lenis } = window;
+if (!gsap || !ScrollTrigger || !SplitText || !ScrambleTextPlugin || !Lenis) {
+  window.__priyaShowFallback?.('One or more animation libraries are unavailable.');
+  throw new Error('Portfolio animation dependencies unavailable; static fallback enabled.');
+}
+gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin);
+
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOBILE = innerWidth < 760;
+const sections = [...document.querySelectorAll('.scene')];
+
+/* ───────── smooth scroll ───────── */
+let lenis = null;
+if (!REDUCED) {
+  lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+document.querySelectorAll('[data-nav]').forEach(a => a.addEventListener('click', e => {
+  const sec = document.querySelector(a.getAttribute('href')); if (!sec) return;
+  e.preventDefault();
+  const y = sec.offsetTop + (sec.id === 'home' ? 0 : sec.offsetHeight * 0.32);
+  lenis ? lenis.scrollTo(y, { duration: 2.4 }) : scrollTo({ top: y, behavior: 'smooth' });
+}));
+
+/* ───────── helpers ───────── */
+function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = rng(23);
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const smooth = (a,b,v) => { const t = clamp((v-a)/(b-a)); return t*t*(3-2*t); };
+const easeIO = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+function makeCanvas(w,h,draw){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h); return c; }
+function tex(c){ const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t; }
+
+/* ───────── authored visual assets ───────── */
+const ASSET_URLS = window.PRIYA_ASSET_URLS || {};
+function loadTexture(name, repeat = false){
+  const url = ASSET_URLS[name] || `assets/${name}`;
+  const t = new THREE.TextureLoader().load(url, undefined, undefined, () => {
+    console.warn(`Could not load portfolio texture: ${name}`);
+    document.body.classList.add('no-gl');
+    document.getElementById('loader')?.remove();
+  });
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  if (repeat){ t.wrapS = t.wrapT = THREE.RepeatWrapping; }
+  return t;
+}
+const cloudTexes = [loadTexture('cloud-soft.png'), loadTexture('cloud-warm.png'), loadTexture('cloud-soft.png'), loadTexture('cloud-warm.png')];
+const pearTex = loadTexture('pear-main.png');
+const pearSkinBumpTex = loadTexture('pear-skin-bump.png');
+pearSkinBumpTex.colorSpace = THREE.NoColorSpace;
+const orchardBranchTex = loadTexture('orchard-branch.png');
+const pearHalfTex = [loadTexture('pear-half-left.png'), loadTexture('pear-half-right.png')];
+const marbleTex = loadTexture('marble-cream.png', true);
+marbleTex.repeat.set(2, 2);
+const barkTex = loadTexture('bark-natural.png', true);
+barkTex.repeat.set(1.5, 2.5);
+const leafTex = loadTexture('leaf-dewy.png');
+const blossomTex = loadTexture('blossom-cluster.png');
+const velvetTex = loadTexture('velvet-plum.png', true);
+velvetTex.repeat.set(1.1, 1.0);
+const velvetReliefTex = loadTexture('velvet-relief.png', true);
+velvetReliefTex.colorSpace = THREE.NoColorSpace;
+velvetReliefTex.repeat.copy(velvetTex.repeat);
+const orchardBackdropTex = loadTexture('orchard-path.jpg');
+const heroBackdropTex = loadTexture('hero-dusk.jpg');
+const contactBackdropTex = loadTexture('contact-dusk.jpg');
+document.querySelector('.fx-wipe').style.backgroundImage = `url('${ASSET_URLS['sky-clouds.jpg'] || 'assets/sky-clouds.jpg'}')`;
+
+const glowTex = tex(makeCanvas(128,128,(g,w,h)=>{
+  const gr=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);
+  gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.18,'rgba(255,246,220,.85)'); gr.addColorStop(.5,'rgba(190,210,255,.18)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=gr; g.fillRect(0,0,w,h);
+}));
+
+/* ───────── renderer / scene ───────── */
+const canvas = document.getElementById('gl');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !MOBILE, powerPreference: 'high-performance' });
+} catch (e) { document.body.classList.add('no-gl'); window.__priyaShowFallback?.('WebGL is unavailable.'); }
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(MOBILE ? 55 : 42, innerWidth/innerHeight, 0.05, 900);
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, MOBILE ? 1.5 : 1.75));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+}
+
+// palettes per scene: [zenith, horizon]
+const PAL = [
+  ['#1847d6','#9cc6ff'], // hero — fresco blue
+  ['#e9a9b4','#fbe7de'], // about — blush pink
+  ['#07155a','#1f4fd4'], // skills — night ultramarine
+  ['#2465ee','#cfe2ff'], // experience — noon
+  ['#2f6fe6','#f6d3b0'], // projects — golden hour orchard
+  ['#1a3aa8','#f3c6cc'], // contact — dusk theatre
+].map(([a,b]) => [new THREE.Color(a), new THREE.Color(b)]);
+
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false, fog: false,
+  uniforms: { top: { value: PAL[0][0].clone() }, bot: { value: PAL[0][1].clone() }, time: { value: 0 } },
+  vertexShader: `varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform vec3 top; uniform vec3 bot; uniform float time; varying vec3 vP;
+    float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+    void main(){ float t = smoothstep(-.25,.65,vP.y); vec3 c = mix(bot, top, t);
+      c += (h(gl_FragCoord.xy+time)-.5)*.018; gl_FragColor = vec4(c,1.);
+      #include <colorspace_fragment>
+    }`
+});
+const sky = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), skyMat);
+scene.add(sky);
+scene.fog = new THREE.Fog(PAL[0][1].clone(), 16, MOBILE ? 52 : 62);
+
+scene.add(new THREE.HemisphereLight(0xd6e6ff, 0xf0c9a6, 1.25));
+const sun = new THREE.DirectionalLight(0xfff0d2, 2.3); sun.position.set(6, 9, 7); scene.add(sun);
+const rim = new THREE.DirectionalLight(0xa9c4ff, 1.0); rim.position.set(-6, 3, -8); scene.add(rim);
+
+/* ───────── models ───────── */
+function makePear({ leaf = true } = {}){
+  const g = new THREE.Group();
+  const mat = new THREE.MeshPhysicalMaterial({ map: pearTex, bumpMap: pearSkinBumpTex, bumpScale: .018, roughness: .48, clearcoat: .25, clearcoatRoughness: .42, transparent: true, alphaTest: .025, side: THREE.DoubleSide });
+  const fruit = new THREE.Mesh(new THREE.PlaneGeometry(1.84, 2.34), mat);
+  fruit.position.z = .02;
+  g.add(fruit);
+  return g;
+}
+
+function makeHalf(sign){
+  const g = new THREE.Group();
+  const texture = pearHalfTex[sign > 0 ? 0 : 1];
+  const mat = new THREE.MeshPhysicalMaterial({ map: texture, roughness: .42, clearcoat: .18, transparent: true, alphaTest: .025, side: THREE.DoubleSide });
+  const half = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 2.05), mat);
+  half.position.z = .01;
+  g.add(half);
+  return g;
+}
+
+const colMat = new THREE.MeshStandardMaterial({ map: marbleTex, roughness: .42, color: 0xf6f1ea });
+function makeColumn(H = 7, r = .55){
+  const g = new THREE.Group();
+  const shaftH = H - .9;
+  const shaft = new THREE.CylinderGeometry(r*.88, r, shaftH, MOBILE ? 48 : 96, 6);
+  const pos = shaft.attributes.position;
+  for (let i=0;i<pos.count;i++){ const x=pos.getX(i), z=pos.getZ(i), a=Math.atan2(z,x); if (Math.hypot(x,z) < .01) continue;
+    const f = 1 - .05*Math.pow(.5+.5*Math.cos(a*24), 2); pos.setX(i, x*f); pos.setZ(i, z*f); }
+  shaft.computeVertexNormals();
+  const m = new THREE.Mesh(shaft, colMat); m.position.y = .45 + shaftH/2; g.add(m);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(r*2.7,.28,r*2.7), colMat); base.position.y=.14; g.add(base);
+  const torus = new THREE.Mesh(new THREE.CylinderGeometry(r*1.12, r*1.2, .2, 48), colMat); torus.position.y=.36; g.add(torus);
+  const ech = new THREE.Mesh(new THREE.CylinderGeometry(r*1.2, r*.9, .26, 48), colMat); ech.position.y = H-.32; g.add(ech);
+  const aba = new THREE.Mesh(new THREE.BoxGeometry(r*2.8,.2,r*2.8), colMat); aba.position.y = H-.1; g.add(aba);
+  return g;
+}
+
+const cloudSprites = [];
+function addClouds(center, n, spread, scale = [5, 12], seed = 1){
+  const r = rng(seed);
+  for (let i=0;i<n;i++){
+    const m = new THREE.SpriteMaterial({ map: cloudTexes[(r()*4)|0], transparent: true, depthWrite: false, opacity: .95, fog: true });
+    const s = new THREE.Sprite(m); const k = scale[0] + (scale[1]-scale[0])*r();
+    s.scale.set(k*1.6, k, 1);
+    s.position.set(center.x + (r()-.5)*spread.x, center.y + (r()-.5)*spread.y, center.z + (r()-.5)*spread.z);
+    s.userData.drift = (r()-.5)*.25; s.userData.x0 = s.position.x;
+    scene.add(s); cloudSprites.push(s);
+  }
+}
+const CF = MOBILE ? .55 : 1;
+
+// 01 HERO — pear on a column, floating in fresco sky
+const hero = new THREE.Group(); scene.add(hero);
+const heroBackdrop = new THREE.Mesh(new THREE.PlaneGeometry(46, 28), new THREE.MeshBasicMaterial({ map: heroBackdropTex, transparent: true, opacity: .28, depthWrite: false, side: THREE.DoubleSide }));
+heroBackdrop.position.set(0, 1, -17.5); hero.add(heroBackdrop);
+const heroPear = makePear(); heroPear.scale.setScalar(1.6); heroPear.position.y = .3; hero.add(heroPear);
+const heroCol = makeColumn(7.5, .62); heroCol.position.y = -1.3 - 7.5; hero.add(heroCol);
+addClouds(new THREE.Vector3(0,-5,-4), 16*CF|0, new THREE.Vector3(34,6,22), [6,14], 3);
+addClouds(new THREE.Vector3(0,7,-20), 8*CF|0, new THREE.Vector3(40,6,10), [6,12], 4);
+
+// 02 ABOUT — the halved pear (the dive lands here)
+const about = new THREE.Group(); about.position.set(0,.3,-34); scene.add(about);
+const halfA = makeHalf(1), halfB = makeHalf(-1);
+[halfA, halfB].forEach(h => { h.scale.setScalar(1.7); about.add(h); });
+const floaters = [];
+for (let i=0;i<7;i++){ const p = makePear({ leaf: i%2===0 }); p.scale.setScalar(.25 + R()*.25); p.position.set((R()-.5)*14, (R()-.5)*7, (R()-.5)*8 - 4); p.userData.spin = (R()-.5)*.6; p.userData.y0 = p.position.y; about.add(p); floaters.push(p); }
+
+// 03 SKILLS — constellation
+const skills = new THREE.Group(); skills.position.set(0,2,-70); scene.add(skills);
+const starN = MOBILE ? 46 : 80, starPos = [];
+for (let i=0;i<starN;i++) starPos.push(new THREE.Vector3((R()-.5)*20, (R()-.5)*10, (R()-.5)*7));
+const hubs = [[-5,2.5,1],[-1,-2,2],[3.5,1.5,0],[6,-2.5,-1],[0,4,-2]].map(a => new THREE.Vector3(...a));
+const starGeo = new THREE.BufferGeometry().setFromPoints(starPos);
+skills.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ size: .45, map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })));
+skills.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(hubs), new THREE.PointsMaterial({ size: 2.2, map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffe4a0, fog: false })));
+const segs = [];
+const all = starPos.concat(hubs);
+all.forEach((a, i) => {
+  all.map((b, j) => [j, a.distanceTo(b)]).filter(([j]) => j !== i).sort((x,y) => x[1]-y[1]).slice(0, 2)
+     .forEach(([j, d]) => { if (d < 4.2 && i < j) segs.push(a, all[j]); });
+});
+hubs.forEach((h, i) => hubs.slice(i+1).forEach(k => { if (h.distanceTo(k) < 7) segs.push(h, k); }));
+const lineGeo = new THREE.BufferGeometry().setFromPoints(segs);
+const lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .45, fog: false });
+skills.add(new THREE.LineSegments(lineGeo, lineMat));
+const segCount = segs.length;
+
+// 04 EXPERIENCE — colonnade over a marble floor
+const exp = new THREE.Group(); scene.add(exp);
+const floorTex = marbleTex.clone(); floorTex.repeat.set(3, 14); floorTex.needsUpdate = true;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 64), new THREE.MeshStandardMaterial({ map: floorTex, roughness: .3, color: 0xf1ebe3 }));
+floor.rotation.x = -Math.PI/2; floor.position.set(0,-2.5,-104); exp.add(floor);
+for (let i=0;i<6;i++) for (const sx of [-1,1]) { const c = makeColumn(8, .55); c.position.set(sx*4.2, -2.5, -86 - i*7.2); exp.add(c); }
+for (const sx of [-1,1]) { const beam = new THREE.Mesh(new THREE.BoxGeometry(1.5,.6,44), colMat); beam.position.set(sx*4.2, 5.8, -104); exp.add(beam); }
+addClouds(new THREE.Vector3(0,-4,-104), 12*CF|0, new THREE.Vector3(40,3,50), [7,14], 7);
+
+// 05 PROJECTS — orchard
+const orchard = new THREE.Group(); scene.add(orchard);
+// Deep background plate adds a real orchard photograph behind the animated branches.
+const orchardBackdrop = new THREE.Mesh(new THREE.PlaneGeometry(38, 18), new THREE.MeshBasicMaterial({ map: orchardBackdropTex, transparent: true, opacity: .84, depthWrite: false, side: THREE.DoubleSide }));
+orchardBackdrop.position.set(0, 1.2, -166);
+orchard.add(orchardBackdrop);
+const orchardBranchPlate = new THREE.Mesh(new THREE.PlaneGeometry(13.5, 5.5), new THREE.MeshBasicMaterial({ map: orchardBranchTex, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+orchardBranchPlate.position.set(-1.8, 3.0, -157.5);
+orchard.add(orchardBranchPlate);
+const barkMat = new THREE.MeshStandardMaterial({ map: barkTex, color: 0xffffff, roughness: .92 });
+const branchCurves = [
+  [[-9,4.5,-134],[-4,3.6,-138],[0,4.2,-141],[4,3.4,-145],[9,4.4,-148]],
+  [[8,5.5,-150],[3,4.6,-153],[-1,5,-156],[-6,4.2,-159],[-10,5.2,-160]],
+  [[-8,1.2,-152],[-3,2.6,-148],[1,2.2,-144],[5,3,-139]],
+].map(ps => new THREE.CatmullRomCurve3(ps.map(p => new THREE.Vector3(...p))));
+const pearHangs = [];
+branchCurves.forEach((cv, bi) => {
+  orchard.add(new THREE.Mesh(new THREE.TubeGeometry(cv, 60, .16 - bi*.03, 8), barkMat));
+  for (let k=0;k<5;k++){ const t = .1 + k*.2 + R()*.06; const p0 = cv.getPoint(t);
+    const p = makePear({ leaf: false }); p.scale.setScalar(.42 + R()*.12); p.position.set(p0.x, p0.y - .75, p0.z); p.rotation.z = (R()-.5)*.3;
+    p.userData.base = p.position.clone(); p.userData.ph = R()*6; orchard.add(p); pearHangs.push(p); }
+});
+const leafCount = MOBILE ? 260 : 560;
+const leaves = new THREE.InstancedMesh(leafGeo, leafMat, leafCount);
+const dummy = new THREE.Object3D(), col = new THREE.Color();
+for (let i=0;i<leafCount;i++){
+  const cv = branchCurves[i % 3], p0 = cv.getPoint(R());
+  dummy.position.set(p0.x + (R()-.5)*1.6, p0.y + (R()-.5)*1.4, p0.z + (R()-.5)*1.6);
+  dummy.rotation.set(R()*6.28, R()*6.28, R()*6.28); dummy.scale.setScalar(.55 + R()*.55); dummy.updateMatrix();
+  leaves.setMatrixAt(i, dummy.matrix); leaves.setColorAt(i, col.setHSL(.2 + R()*.06, .45, .28 + R()*.14));
+}
+orchard.add(leaves);
+const blossomSprites = [];
+for (let i=0;i<13;i++){
+  const m = new THREE.SpriteMaterial({ map: blossomTex, transparent: true, depthWrite: false, opacity: .86, color: 0xffffff });
+  const s = new THREE.Sprite(m);
+  s.scale.set(2.6 + R()*1.3, 1.05 + R()*.7, 1);
+  s.position.set((R()-.5)*16, 1.5 + (R()-.5)*5, -137 - R()*20);
+  orchard.add(s); blossomSprites.push(s);
+}
+addClouds(new THREE.Vector3(0,-3,-150), 10*CF|0, new THREE.Vector3(40,4,30), [7,14], 9);
+
+// 06 CONTACT — curtain opening onto a stage in the sky
+const stage = new THREE.Group(); scene.add(stage);
+const contactBackdrop = new THREE.Mesh(new THREE.PlaneGeometry(42, 22), new THREE.MeshBasicMaterial({ map: contactBackdropTex, transparent: true, opacity: .27, depthWrite: false, side: THREE.DoubleSide }));
+contactBackdrop.position.set(0, 2, -218); stage.add(contactBackdrop);
+const stagePear = makePear(); stagePear.scale.setScalar(1.25); stagePear.position.set(0, 1.4, -197); stage.add(stagePear);
+const stageCol = makeColumn(6, .5); stageCol.position.set(0, 1.4 - 1.25 - 6, -197); stage.add(stageCol);
+addClouds(new THREE.Vector3(0,-3,-205), 12*CF|0, new THREE.Vector3(36,6,14), [6,13], 13);
+const velvet = new THREE.MeshPhysicalMaterial({ map: velvetTex, bumpMap: velvetReliefTex, bumpScale: .08, color: 0xffffff, roughness: .78, sheen: 1, sheenColor: new THREE.Color(0xdac3de), sheenRoughness: .46, side: THREE.DoubleSide });
+const curtains = [-1, 1].map(side => {
+  const geo = new THREE.PlaneGeometry(6, 14, MOBILE ? 80 : 140, 1);
+  geo.userData.x0 = Float32Array.from({ length: geo.attributes.position.count }, (_, i) => geo.attributes.position.getX(i));
+  const m = new THREE.Mesh(geo, velvet); m.position.set(0, 1.5, -186); m.userData.side = side; stage.add(m); return m;
+});
+function updateCurtains(o, t){
+  curtains.forEach(m => {
+    const pos = m.geometry.attributes.position, x0 = m.geometry.userData.x0, s = m.userData.side;
+    for (let i=0;i<pos.count;i++){
+      const u = (x0[i] + 3) / 6;                 // 0 at outer edge
+      const width = 6 * (1 - .78*o);
+      const X = s < 0 ? -6 + u*width : 6 - u*width;
+      pos.setX(i, X);
+      pos.setZ(i, Math.sin(u*Math.PI*14 + t*.6) * (.12 + .38*o) + Math.sin(u*Math.PI*3 + t*.4)*.12);
+    }
+    pos.needsUpdate = true; m.geometry.computeVertexNormals();
+  });
+}
+
+/* ───────── camera choreography (keyed to the DOM) ───────── */
+const V = (x,y,z) => new THREE.Vector3(x,y,z);
+const SHOTS = [ // [A pos, A look, B pos, B look] per scene
+  [V(0,.6,13),   V(0,.2,0),     V(0,.45,6.2),   V(0,.25,0)],
+  [V(1.8,1.1,-24.5), V(0,.3,-34), V(-2.8,.5,-26.5), V(0,.3,-34)],
+  [V(0,1.4,-52), V(0,2,-70),    V(3.6,2.6,-57), V(-.5,2,-70)],
+  [V(0,1.3,-80), V(0,1.6,-96),  V(0,1.4,-113),  V(0,1.3,-132)],
+  [V(-2.2,1.8,-130), V(.6,2.4,-142), V(1.8,2.8,-148.5), V(-.6,2.6,-160)],
+  [V(0,1.3,-170), V(0,1.5,-190), V(0,1.4,-179), V(0,1.7,-197)],
+];
+if (MOBILE) { SHOTS.forEach(s => { s[0].z += 1.5; s[2].z += 1.5; }); SHOTS[4][0].set(-1.5,1.2,-124); SHOTS[4][2].set(1.2,1.6,-138); }
+const posCurve = new THREE.CatmullRomCurve3(SHOTS.flatMap(s => [s[0], s[2]]), false, 'centripetal');
+const lookCurve = new THREE.CatmullRomCurve3(SHOTS.flatMap(s => [s[1], s[3]]), false, 'centripetal');
+const KN = SHOTS.length * 2;
+let keyT = [], ranges = [];
+
+function measure(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  ranges = sections.map(sec => [sec.offsetTop / max, (sec.offsetTop + sec.offsetHeight - innerHeight) / max]);
+  keyT = [];
+  ranges.forEach(([a,b], i) => {
+    keyT.push(i === 0 ? 0 : a + (b-a)*.1);
+    keyT.push(i === ranges.length-1 ? 1 : a + (b-a)*.9);
+  });
+}
+function sample(p){
+  let i = 0; while (i < KN-2 && p > keyT[i+1]) i++;
+  const span = keyT[i+1] - keyT[i];
+  let u = span > 0 ? clamp((p - keyT[i]) / span) : 0;
+  const travel = i % 2 === 1;
+  if (travel) u = easeIO(u);
+  const s = (i + u) / (KN - 1);
+  const from = Math.floor(i/2), to = travel ? from + 1 : from;
+  return { pos: posCurve.getPoint(s), look: lookCurve.getPoint(s), from, to, u: travel ? u : 0, seg: i };
+}
+
+/* ───────── DOM choreography ───────── */
+const fxDive = document.querySelector('.fx-dive'), fxWipe = document.querySelector('.fx-wipe');
+const hudScene = document.getElementById('hud-scene'), hudName = document.getElementById('hud-name'),
+      hudCam = document.getElementById('hud-cam'), hudPct = document.getElementById('hud-pct'), hudBar = document.getElementById('hud-bar');
+const ticks = [...document.querySelectorAll('#ticks span')], navLinks = [...document.querySelectorAll('nav.menu a')];
+
+sections.forEach((sec, i) => {
+  const panel = sec.querySelector('.panel');
+  const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true } });
+  if (i === 0) tl.to(panel, { autoAlpha: 1, duration: .7 }).to(panel, { autoAlpha: 0, y: -80, filter: 'blur(6px)', duration: .3 })
+                 .to(sec.querySelector('.scroll-cue'), { autoAlpha: 0, duration: .1 }, 0);
+  else {
+    tl.fromTo(panel, { autoAlpha: 0, y: 70, filter: 'blur(8px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .16 })
+      .to(panel, { autoAlpha: 1, duration: .62 });
+    if (i < sections.length - 1) tl.to(panel, { autoAlpha: 0, y: -70, filter: 'blur(8px)', duration: .22 });
+    else tl.to(panel, { autoAlpha: 1, duration: .22 });
+  }
+
+  const h2 = sec.querySelector('[data-split]');
+  const kicker = sec.querySelector('[data-scramble]');
+  const items = sec.querySelectorAll('.glass');
+  let split;
+  if (h2) split = new SplitText(h2, { type: 'lines,words', mask: 'lines', linesClass: 'line-mask' });
+  if (i > 0) {
+    const intro = gsap.timeline({ paused: true });
+    if (kicker) intro.to(kicker, { duration: 1, scrambleText: { text: kicker.textContent, chars: '01<>/$_#', speed: .5 } }, 0);
+    if (split) intro.from(split.words, { yPercent: 115, rotate: 3, duration: 1.1, ease: 'expo.out', stagger: .05 }, .05);
+    if (items.length) intro.from(items, { y: 30, autoAlpha: 0, duration: .9, ease: 'power3.out', stagger: .07 }, .25);
+    sec.querySelectorAll('[data-count]').forEach(el => {
+      const o = { v: 0 }; intro.to(o, { v: +el.dataset.count, duration: 1.6, ease: 'power2.out', onUpdate: () => el.textContent = Math.round(o.v) + (el.dataset.suffix || '') }, .3);
+    });
+    ScrollTrigger.create({ trigger: sec, start: 'top+=6% top', end: 'bottom bottom', onEnter: () => intro.restart(), onEnterBack: () => intro.progress(1) , onLeaveBack: () => intro.pause(0) });
+  }
+});
+
+/* ───────── loop ───────── */
+let pTarget = 0, pSmooth = 0, mouse = { x: 0, y: 0 }, frame = 0;
+addEventListener('pointermove', e => { mouse.x = e.clientX/innerWidth - .5; mouse.y = e.clientY/innerHeight - .5; });
+const tmpA = new THREE.Color(), tmpB = new THREE.Color();
+const PEARC = new THREE.Vector3(0,.3,0);
+
+function tick(time){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  pTarget = max > 0 ? clamp(scrollY / max) : 0;
+  pSmooth += (pTarget - pSmooth) * (REDUCED ? 1 : .1);
+  const t = time; // seconds (gsap ticker)
+  const s = sample(pSmooth);
+
+  // camera
+  camera.position.copy(s.pos);
+  camera.position.x += mouse.x * .45; camera.position.y -= mouse.y * .3;
+  camera.lookAt(s.look);
+  camera.rotation.z += Math.sin(t*.3) * .004;
+
+  // atmosphere blends between scene palettes
+  tmpA.copy(PAL[s.from][0]).lerp(PAL[s.to][0], s.u); tmpB.copy(PAL[s.from][1]).lerp(PAL[s.to][1], s.u);
+  skyMat.uniforms.top.value.copy(tmpA); skyMat.uniforms.bot.value.copy(tmpB); skyMat.uniforms.time.value = t;
+  scene.fog.color.copy(tmpB); sky.position.copy(camera.position);
+
+  // transitions: golden dive through the pear, cloud wipes elsewhere
+  const dPear = camera.position.distanceTo(PEARC);
+  const dive = s.seg === 1 ? 1 - smooth(.9, 3.4, dPear) : 0;
+  fxDive.style.opacity = REDUCED ? 0 : dive.toFixed(3);
+  const wipe = (s.seg % 2 === 1 && s.seg > 1) ? Math.pow(Math.sin(Math.PI * s.u), 6) * .92 : 0;
+  fxWipe.style.opacity = REDUCED ? 0 : wipe.toFixed(3);
+
+  // hero
+  heroPear.rotation.y = Math.sin(t*.25 + pSmooth*2.2) * .08; heroPear.rotation.z = Math.sin(t*.6) * .04;
+  heroPear.position.y = .3 + Math.sin(t*.8) * .06;
+
+  // about: halves open as you settle in
+  const ra = ranges[1] || [0,1];
+  const open = smooth(ra[0], ra[0] + (ra[1]-ra[0])*.45, pSmooth);
+  halfA.position.x = .05 + open * 1.25; halfB.position.x = -.05 - open * 1.25;
+  halfA.rotation.y = open * 1.15 + Math.sin(t*.5)*.03; halfB.rotation.y = -open * 1.15 - Math.sin(t*.5)*.03;
+  about.rotation.y = Math.sin(t*.2) * .06;
+  floaters.forEach((p,i) => { p.rotation.y = Math.sin(t*.5 + i) * .07; p.position.y = p.userData.y0 + Math.sin(t*.7 + i) * .25; });
+
+  // skills: draw the constellation
+  const rs = ranges[2] || [0,1];
+  const draw = smooth(rs[0] - .02, rs[0] + (rs[1]-rs[0])*.6, pSmooth);
+  lineGeo.setDrawRange(0, Math.floor(segCount * draw / 2) * 2);
+  skills.rotation.y = Math.sin(t*.1) * .08; skills.rotation.x = Math.sin(t*.13) * .03;
+
+  // orchard sway
+  pearHangs.forEach(p => { p.rotation.z = Math.sin(t*1.1 + p.userData.ph) * .08; p.position.x = p.userData.base.x + Math.sin(t*1.1 + p.userData.ph) * .05; });
+
+  // contact: curtain opens on arrival
+  const rc = ranges[5] || [0,1];
+  const o = smooth(rc[0] - .03, rc[0] + (rc[1]-rc[0])*.55, pSmooth);
+  const cz = camera.position.z;
+  hero.visible = cz > -20; about.visible = cz < 4 && cz > -60; skills.visible = cz < -30 && cz > -95;
+  exp.visible = cz < -66 && cz > -150; orchard.visible = cz < -95; stage.visible = cz < -158;
+  if (stage.visible && frame % (MOBILE ? 2 : 1) === 0) updateCurtains(o, t);
+  stagePear.rotation.y = Math.sin(t*.3) * .08;
+
+  // clouds drift
+  cloudSprites.forEach(c => { c.position.x = c.userData.x0 + Math.sin(t*.05 + c.userData.x0) * 2 + c.userData.drift * t * .2 % 3; });
+
+  // HUD
+  if (frame % 4 === 0) {
+    const sceneIdx = s.u > .5 ? s.to : s.from;
+    hudScene.textContent = `scene ${String(sceneIdx+1).padStart(2,'0')}/06`;
+    hudName.textContent = `:: ${sections[sceneIdx].dataset.name}`;
+    hudCam.textContent = `cam ${camera.position.x.toFixed(2)} ${camera.position.y.toFixed(2)} ${camera.position.z.toFixed(2)}`;
+    hudPct.textContent = String(Math.round(pSmooth*100)).padStart(3,'0') + '%';
+    hudBar.style.width = (pSmooth*100).toFixed(1) + '%';
+    ticks.forEach((k,i) => k.classList.toggle('on', i <= sceneIdx));
+    navLinks.forEach((k,i) => k.classList.toggle('on', i === sceneIdx));
+  }
+  frame++;
+  if (renderer) renderer.render(scene, camera);
+}
+
+function resize(){
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  if (renderer) renderer.setSize(innerWidth, innerHeight);
+  measure();
+}
+addEventListener('resize', resize);
+ScrollTrigger.addEventListener('refresh', measure);
+measure();
+
+/* ───────── boot ───────── */
+const loader = document.getElementById('loader'), pct = loader.querySelector('.pct');
+const counter = { v: 0 };
+if (renderer) renderer.compile(scene, camera);
+gsap.ticker.add(tick);
+Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]).then(() => {
+  ScrollTrigger.refresh(); measure();
+  gsap.to(counter, { v: 100, duration: REDUCED ? .1 : 1.1, ease: 'power2.inOut', onUpdate: () => pct.textContent = Math.round(counter.v),
+    onComplete: () => {
+      gsap.to(loader, { yPercent: -100, duration: 1.1, ease: 'expo.inOut', onComplete: () => loader.remove() });
+      const h = document.querySelector('.hero');
+      gsap.from(h.querySelectorAll('h1 span'), { yPercent: 60, autoAlpha: 0, duration: 1.4, ease: 'expo.out', stagger: .12, delay: .45 });
+      gsap.from(h.querySelectorAll('.lede,.chip,.scroll-cue'), { y: 20, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: .06, delay: .8 });
+      const k = h.querySelector('[data-scramble]');
+      gsap.to(k, { duration: 1.2, delay: .5, scrambleText: { text: k.textContent, chars: '01<>/$_#', speed: .5 } });
+      gsap.fromTo(camera, { fov: camera.fov + 18 }, { fov: camera.fov, duration: 2.4, ease: 'expo.out', delay: .3, onUpdate: () => camera.updateProjectionMatrix() });
+    } });
+});
+</script>
+</body>
+</html>
